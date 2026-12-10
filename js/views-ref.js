@@ -42,13 +42,26 @@ window.App = window.App || {};
       '<p class="small muted">' + (campoClave
         ? 'La clave la define el responsable del proyecto y es la misma en todos los equipos: sin ella no se puede grabar, validar ni entrenar la cámara.'
         : 'El PIN evita que se modifiquen los videos por accidente en equipos compartidos.') + '</p></section>';
-    App.$("[data-f]", root).addEventListener("submit", function (e) {
-      e.preventDefault();
+    /* Freno a la fuerza bruta: 5 intentos fallidos y 30 segundos de espera. */
+    var intentos = 0, trabadoHasta = 0;
+    function enviar(ev) {
+      ev.preventDefault();
+      if (Date.now() < trabadoHasta) { App.toast("Esperá unos segundos antes de volver a probar"); return; }
       var okClave = !campoClave || normalizar(App.$("#ref-clave", root) && App.$("#ref-clave", root).value) === clave;
       var okPin = !hayPin || !App.$("#pin", root) || App.$("#pin", root).value === R.pin;
-      if (okClave && okPin) { App.refUnlocked = true; App.route(); }
-      else { App.fx("bad"); App.toast(campoClave && !okClave ? "Clave incorrecta" : "PIN incorrecto"); }
-    });
+      if (okClave && okPin) { App.refUnlocked = true; App.route(); return; }
+      App.fx("bad");
+      intentos++;
+      if (intentos >= 5) {
+        trabadoHasta = Date.now() + 30000; intentos = 0;
+        App.toast("Demasiados intentos: esperá 30 segundos");
+        var b = App.$("[data-f] button", root); if (b) { b.disabled = true; setTimeout(function () { b.disabled = false; }, 30000); }
+      } else {
+        App.toast((campoClave && !okClave ? "Clave incorrecta" : "PIN incorrecto") + " (intento " + intentos + " de 5)");
+      }
+    }
+    var formRef = App.$("[data-f]", root);
+    formRef.addEventListener("submit", enviar);
     setTimeout(function () { var i = App.$("#ref-clave", root) || App.$("#pin", root); if (i) i.focus(); }, 50);
     return false;
   };

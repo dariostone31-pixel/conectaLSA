@@ -1,0 +1,9 @@
+{
+  "app": "conectalsa",
+  "type": "hand-model",
+  "version": 2,
+  "fv": 2,
+  "exported": "",
+  "samples": [],
+  "nota": "Modelo de la camara compartido. Para que todos los equipos tengan la camara entrenada, reemplaza este archivo por el que baja 'Exportar modelo' en la pantalla Entrenar la camara (mismo nombre: modelo-camara.json). Con samples vacio, la app funciona igual."
+}

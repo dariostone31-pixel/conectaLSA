@@ -141,6 +141,28 @@ Archivos tocados: `js/core.js`, `js/main.js`, `js/views-acceso.js`, `js/views-pr
 4. **Todos los videos en un ZIP.** En el panel del referente, «Descargar todos los videos (ZIP)» baja un solo archivo con cada video (`<id>.webm` o `.mp4`) y un `CREDITOS.txt` con quién señaló y quién validó cada uno.
 5. **Deletreo automático más firme.** La cámara avanza sola cuando la letra se sostiene 600 ms, con un aviso en pantalla («¡Es la S, sostenela…»). Si la cámara todavía no conoce esa letra, lo dice y ofrece un enlace directo para enseñársela.
 
+## Novedades de la versión 1.6.3 (29/10/2026)
+
+**Capa de seguridad.** No cambia nada de lo que se ve ni de cómo se usa; agrega candados:
+
+1. **Cabeceras de seguridad en el sitio** (`vercel.json`): **Content-Security-Policy** que solo deja cargar archivos del propio sitio (scripts, estilos, videos, fuentes, workers); **X-Frame-Options: DENY** (nadie puede mostrar la app dentro de otra página), **Cross-Origin-Opener-Policy** y **Cross-Origin-Resource-Policy** `same-origin`, además de HSTS, `nosniff` y `Referrer-Policy`. Micrófono y ubicación siguen bloqueados.
+   - Se probó con las cabeceras puestas: 11 pantallas, la cámara con su IA (MediaPipe, WASM y workers) y los videos, **sin un solo bloqueo**.
+2. **Freno a la fuerza bruta en el modo referente** (`js/views-ref.js`): 5 intentos fallidos → botón trabado **30 segundos** (igual que el PIN de los perfiles) y el aviso dice el intento en curso.
+3. **Sal del PIN con el generador seguro** (`js/core.js`): `crypto.getRandomValues` en lugar de `Math.random`, con respaldo si el navegador no lo tiene. El resumen del PIN sigue con 4.000 vueltas.
+4. **Pruebas automáticas: 112.** La sección 8k comprueba el freno de 5 intentos, que con el formulario trabado no pase ni la clave correcta, que un nombre de perfil con código **no se ejecute** (se ve como texto) y que la sal del PIN venga del generador seguro.
+
+**Lo que conviene saber (y decir si preguntan):** esto no es «seguridad de banco». La app no tiene servidor con datos de chicos ni cuentas, así que no hay base de datos que robar; el riesgo real estaría en el repositorio (quién puede subir cambios), y eso se protege con la cuenta de GitHub (clave larga y verificación en dos pasos), no con código.
+
+## Novedades de la versión 1.6.2 (29/10/2026)
+
+**El modelo de la cámara se comparte por el repositorio.** Antes, entrenar en un equipo no servía para los demás: había que exportar e importar a mano en cada uno. Ahora:
+
+- `js/vision.js`: `App.Vision.Model.semilla()` busca **`media/modelo-camara.json`** en el proyecto. Si existe, lo toma **una sola vez por equipo**, suma sus ejemplos al modelo local (sin duplicar y sin borrar lo que ya había) y lo deja listo. Si el archivo no existe, no pasa nada: la app funciona igual.
+- `js/views-ai.js` (Entrenar la cámara): una línea de estado dice si el modelo del proyecto está cargado y cuántas señas hay entrenadas en ese equipo.
+- **`Exportar modelo` baja todas las señas entrenadas en un solo archivo** (todos los ejemplos, de todas las etiquetas). Ese archivo, subido al repositorio como `media/modelo-camara.json`, hace que cualquier equipo arranque con la cámara ya entrenada.
+- El modelo guarda **números** (21 puntos de la mano), nunca imágenes: subirlo al repositorio no expone a ninguna persona.
+- Pruebas automáticas: **107**. La sección 8j comprueba que el archivo del repositorio se carga solo, que la seña queda entrenada, que al recargar no se duplican ejemplos y que la exportación trae todo junto.
+
 ## Novedades de la versión 1.6.1 (29/10/2026)
 
 Correcciones pedidas después de la reunión del 28/10:

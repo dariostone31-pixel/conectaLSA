@@ -406,6 +406,8 @@ window.App = window.App || {};
     },
     removeLabel: function (label) { this.samples = this.samples.filter(function (s) { return s.l !== label; }); this._cal = null; this.save(); },
     clear: function () { this.samples = []; this.save(); },
+    /* Exporta TODAS las señas entrenadas en un solo archivo .json
+       (todos los ejemplos, de todas las etiquetas). */
     export: function () { return JSON.stringify({ app: "conectalsa", type: "hand-model", version: 2, fv: V.FEATURE_VERSION, exported: new Date().toISOString(), samples: this.samples }); },
     import: function (text, replace) {
       var m = JSON.parse(text);
@@ -586,5 +588,49 @@ window.App = window.App || {};
     c.P.forEach(function (p, i) { ctx.beginPath(); ctx.arc(X(p), Y(p), W / 60, 0, 7); ctx.fillStyle = i === 0 ? "#D99A2B" : [4, 8, 12, 16, 20].indexOf(i) >= 0 ? "#B8472F" : "#17192C"; ctx.fill(); });
   };
 
+  /**
+   * Modelo del proyecto: si en el repositorio hay un archivo
+   * media/modelo-camara.json (el mismo que baja «Exportar modelo»), cada equipo
+   * lo toma una sola vez y suma esos ejemplos a su modelo local. Así la cámara
+   * ya viene entrenada en todos los dispositivos sin hacer nada a mano.
+   * No borra lo que se entrenó en el equipo: solo agrega lo que falta.
+   */
+  V.SEED_URL = "media/modelo-camara.json";
+  V.Model.seed = { estado: "sin-archivo", n: 0, fecha: "", etiquetas: 0 };
+  V.Model.semilla = function () {
+    var M = V.Model;
+    if (!window.fetch) return Promise.resolve(0);
+    /* Sin internet no se pide nada: se usa la copia guardada y no se ensucia la consola. */
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return Promise.resolve(0);
+    return fetch(V.SEED_URL, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("sin archivo");
+      return r.json();
+    }).then(function (m) {
+      if (!m || m.type !== "hand-model" || !Array.isArray(m.samples)) throw new Error("archivo no válido");
+      if (!m.samples.length) { V.Model.seed = { estado: "vacio", n: 0, fecha: m.exported || "", etiquetas: Object.keys(M.labels()).length }; return 0; }
+      var inc = M.migrate(m.samples), firma = (m.exported || "") + "|" + inc.length;
+      var ya = App.data.get("model-seed", "");
+      if (ya === firma) {
+        V.Model.seed = { estado: "aplicado", n: inc.length, fecha: m.exported || "", etiquetas: Object.keys(M.labels()).length };
+        return 0;
+      }
+      var vistos = {}, sumados = 0;
+      M.samples.forEach(function (s) { vistos[s.l + "|" + JSON.stringify(s.P)] = 1; });
+      inc.forEach(function (s) {
+        var k = s.l + "|" + JSON.stringify(s.P);
+        if (vistos[k]) return;
+        vistos[k] = 1; M.samples.push(s); sumados++;
+      });
+      if (sumados) M.save();
+      if (sumados) App.data.set("model-seed", firma);
+      V.Model.seed = { estado: sumados ? "cargado" : "aplicado", n: inc.length, fecha: m.exported || "", etiquetas: Object.keys(M.labels()).length };
+      return sumados;
+    }).catch(function () {
+      V.Model.seed.estado = "sin-archivo";
+      return 0;
+    });
+  };
+
   V.Model.load();
+  V.Model.semilla();
 })(window.App);

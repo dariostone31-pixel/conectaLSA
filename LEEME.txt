@@ -1,0 +1,39 @@
+ConectaLSA · Versión 1.6.3 (29/10/2026) — candados de seguridad
+=============================================================
+
+13 ARCHIVOS, EN 6 SUBIDAS. Siempre archivo por archivo.
+
+SUBIDA 1 → carpeta «js»  (6 archivos)
+   core.js · content.js · views-ref.js · views-landing.js
+   vision.js · views-ai.js
+
+SUBIDA 2 → carpeta «css»
+   landing.css
+
+SUBIDA 3 → carpeta «media»
+   modelo-camara.json   (la plantilla vacía; después la reemplazás)
+
+SUBIDA 4 → carpeta «media/senas»
+   color-amarillo.mp4 · color-azul.mp4
+
+SUBIDA 5 → LA RAÍZ  (2 archivos)   ← IMPORTANTE
+   vercel.json     ← nuevo: las cabeceras de seguridad
+   README.md
+
+SUBIDA 6 → la raíz también
+   sw.js           ← cambia el archivo; la versión interna NO cambia
+                     (así no se borran los videos ya descargados)
+
+QUÉ TRAE
+   1. Seguridad: la app ya no se puede mostrar dentro de otra página y
+      solo carga archivos propios (cabeceras en vercel.json).
+   2. El modo referente traba 30 segundos después de 5 intentos.
+   3. Los números secretos usan el generador aleatorio seguro del navegador.
+   4. Todo lo anterior: clave del referente JUJUY2026, videos de amarillo
+      y azul corregidos, presentación animada y modelo de cámara compartido.
+
+DESPUÉS DE SUBIR
+   Esperá 1 minuto (Vercel publica solo) y abrí la app: Ctrl + Mayús + R
+   dos veces. En Perfil → Acerca de: 1.6.3.
+   Si algo no carga (una pantalla en blanco), avisá y se revisa la CSP:
+   está probada de punta a punta, pero conviene mirarla la primera vez.

@@ -102,7 +102,9 @@ window.App = window.App || {};
       '<div class="section-title"><h2>Datos de entrenamiento</h2><span class="muted small" data-summary></span></div>' +
       '<div class="card"><div class="table-wrap" data-table></div><div class="row" style="margin-top:14px"><button class="btn alt" type="button" data-eval><span class="ico">' + App.ico("grafico") + '</span> Medir precisión</button><button class="btn ghost" type="button" data-export>⬇ Exportar modelo</button>' +
         '<label class="btn ghost"><span class="ico">' + App.ico("subir") + '</span> Importar modelo<input type="file" accept="application/json,.json" data-import hidden></label><button class="btn bad" type="button" data-clear>Borrar todo</button></div>' +
-        '<p class="small muted" style="margin-top:10px">Para usar el mismo modelo en todos los equipos, exportalo y después importalo en cada uno.</p></div><div data-evalout></div>';
+        '<p class="small muted" style="margin-top:10px">Para usar el mismo modelo en todos los equipos, exportalo y después importalo en cada uno. ' +
+          'O más simple: el archivo <b>media/modelo-camara.json</b> del proyecto se carga solo en cada equipo (los videos y el modelo no se suben nunca solos: hay que ponerlos en el repositorio).</p>' +
+        '<p class="small" data-seedtxt style="margin:8px 0 0"></p></div><div data-evalout></div>';
     var sel = App.$("[data-label]", root), whoEl = App.$("[data-who]", root);
     sel.value = label; if (!sel.value) { sel.selectedIndex = 0; }
     /** Busca la seña de contenido que corresponde a la etiqueta de la IA («A», «rojo»…). */
@@ -206,6 +208,21 @@ window.App = window.App || {};
         '<p class="small muted">Matriz de confusión · Filas: seña real · Columnas: respuesta de la cámara.</p>' + matrixHTML(e.labels, e.matrix) + '</div>';
     });
     App.$("[data-export]", root).addEventListener("click", function () { App.download("conectalsa-modelo-" + App.today() + ".json", M.export(), "application/json"); });
+    /* Estado del modelo del proyecto (media/modelo-camara.json). */
+    (function () {
+      var el = App.$("[data-seedtxt]", root);
+      if (!el) return;
+      var e = (VI.Model && VI.Model.seed) || {}, nEt = Object.keys(M.labels()).length;
+      if (e.estado === "cargado" || e.estado === "aplicado") {
+        el.innerHTML = '<span class="tag good">Modelo del proyecto cargado</span> ' + App.cant(e.n, "ejemplo", "ejemplos") +
+          ' del archivo del proyecto · ' + App.cant(nEt, "seña entrenada", "señas entrenadas") + ' en este equipo.';
+      } else if (e.estado === "vacio") {
+        el.innerHTML = '<span class="tag warn">Modelo del proyecto: sin ejemplos todavía</span> Exportá el modelo desde este equipo y subilo al repositorio como <b>media/modelo-camara.json</b>: así todos los equipos lo cargan solos.' +
+          ' Se puede seguir entrenando acá mientras tanto.';
+      } else {
+        el.innerHTML = '<span class="tag warn">Modelo del proyecto: sin archivo</span> Para que todos los equipos ya tengan la cámara entrenada, subí el modelo exportado al repositorio como <b>media/modelo-camara.json</b>.';
+      }
+    })();
     App.$("[data-import]", root).addEventListener("change", function (ev) {
       var f = ev.target.files[0]; if (!f) return;
       var rd = new FileReader();

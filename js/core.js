@@ -11,7 +11,7 @@ window.App = window.App || {};
   "use strict";
 
   var KEY = "conectalsa-v1";
-  App.VERSION = "1.6.1";
+  App.VERSION = "1.6.3";
 
   function defaultSettings() {
     return { sound: true, vibration: true, theme: "auto", fs: "100", contrast: "normal", motion: "auto",
@@ -307,6 +307,15 @@ window.App = window.App || {};
   /* ---------- Acceso local con PIN (no es una cuenta: nada sale del equipo) ---------- */
   /* Hash con 4.000 vueltas: no se guarda el PIN en texto plano. Es una traba local,
      no seguridad de servidor: sirve para que otra persona del mismo equipo no entre. */
+  /* Sal aleatoria con el generador seguro del navegador, con respaldo si no existe. */
+  function salAzar() {
+    try {
+      var a = new Uint32Array(2);
+      if (window.crypto && window.crypto.getRandomValues) { window.crypto.getRandomValues(a); return a[0].toString(36) + a[1].toString(36); }
+    } catch (e) {}
+    return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+  }
+
   function hashPin(pin, salt) {
     var txt = salt + "|" + pin, h1 = 0x811c9dc5, h2 = 0x01000193, i, k, x;
     for (k = 0; k < 4000; k++) {
@@ -324,7 +333,7 @@ window.App = window.App || {};
   App.setPin = function (pin, id) {
     var p = id ? S.profiles[id] : App.P(); if (!p) return false;
     if (!/^\d{4}$/.test(String(pin))) return false;
-    var salt = Math.random().toString(36).slice(2, 10);
+    var salt = salAzar();
     p.pin = { h: hashPin(String(pin), salt), salt: salt, at: Date.now() };
     App.save(); return true;
   };
