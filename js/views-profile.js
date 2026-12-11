@@ -339,6 +339,12 @@ window.App = window.App || {};
       '<div class="card"><span class="eyebrow">Para mostrar</span><p>¿Tenés que presentar la app en una escuela, en una jornada o en el municipio? ' +
       'Hay una página de presentación con las capturas de la app, los números y las respuestas a las preguntas más comunes. Se abre sin crear perfil.</p>' +
       '<p style="margin:0"><a class="btn alt" href="#/presentacion"><span class="ico">' + App.ico("libro") + '</span> Ver la presentación</a></p></div>' +
+      '<div class="muni-ficha">' +
+        '<img src="img/muni/logo-muni.png" alt="Municipalidad de San Salvador de Jujuy">' +
+        '<p><strong>Dirección de Innovación</strong> · Punto Digital Jorge Cafrune<br/>' +
+        'Municipalidad de San Salvador de Jujuy · Provincia de Jujuy, Argentina<br/>' +
+        '<span class="muni-sello">Identidad institucional · Manual 2026 v1.2</span></p>' +
+      '</div>' +
       '<p class="small muted">La IA reconoce la configuración de la mano; el movimiento, el lugar y la expresión facial los evalúa una persona. Versión ' + (App.VERSION || "1.1") + '.</p>';
   };
 

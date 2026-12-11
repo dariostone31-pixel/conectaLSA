@@ -10,6 +10,22 @@
 window.App = window.App || {};
 (function (App) {
   "use strict";
+
+  /* Íconos institucionales en línea (Font Awesome Free 5 · CC BY 4.0 · fontawesome.com/license).
+     Se dibujan con el color del texto, así funcionan en modo oscuro y alto contraste. */
+  var FA = {
+    "home": 'M280.37 148.26L96 300.11V464a16 16 0 0 0 16 16l112.06-.29a16 16 0 0 0 15.92-16V368a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v95.64a16 16 0 0 0 16 16.05L464 480a16 16 0 0 0 16-16V300L295.67 148.26a12.19 12.19 0 0 0-15.3 0zM571.6 251.47L488 182.56V44.05a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v72.61L318.47 43a48 48 0 0 0-61 0L4.34 251.47a12 12 0 0 0-1.6 16.9l25.5 31A12 12 0 0 0 45.15 301l235.22-193.74a12.19 12.19 0 0 1 15.3 0L530.9 301a12 12 0 0 0 16.9-1.6l25.5-31a12 12 0 0 0-1.7-16.93z',
+    "users": 'M96 224c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm448 0c35.3 0 64-28.7 64-64s-28.7-64-64-64-64 28.7-64 64 28.7 64 64 64zm32 32h-64c-17.6 0-33.5 7.1-45.1 18.6 40.3 22.1 68.9 62 75.1 109.4h66c17.7 0 32-14.3 32-32v-32c0-35.3-28.7-64-64-64zm-256 0c61.9 0 112-50.1 112-112S381.9 32 320 32 208 82.1 208 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C179.6 288 128 339.6 128 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zm-223.7-13.4C161.5 263.1 145.6 256 128 256H64c-35.3 0-64 28.7-64 64v32c0 17.7 14.3 32 32 32h65.9c6.3-47.4 34.9-87.3 75.2-109.4z',
+    "escudo": 'M466.5 83.7l-192-80a48.15 48.15 0 0 0-36.9 0l-192 80C27.7 91.1 16 108.6 16 128c0 198.5 114.5 335.7 221.5 380.3 11.8 4.9 25.1 4.9 36.9 0C360.1 472.6 496 349.3 496 128c0-19.4-11.7-36.9-29.5-44.3zM256.1 446.3l-.1-381 175.9 73.3c-3.3 151.4-82.1 261.1-175.8 307.7z',
+    "calendario": 'M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V192H0v272zm320-196c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zM192 268c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12h-40c-6.6 0-12-5.4-12-12v-40zM64 268c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zm0 128c0-6.6 5.4-12 12-12h40c6.6 0 12 5.4 12 12v40c0 6.6-5.4 12-12 12H76c-6.6 0-12-5.4-12-12v-40zM400 64h-48V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H160V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H48C21.5 64 0 85.5 0 112v48h448v-48c0-26.5-21.5-48-48-48z',
+    "paleta": 'M204.3 5C104.9 24.4 24.8 104.3 5.2 203.4c-37 187 131.7 326.4 258.8 306.7 41.2-6.4 61.4-54.6 42.5-91.7-23.1-45.4 9.9-98.4 60.9-98.4h79.7c35.8 0 64.8-29.6 64.9-65.3C511.5 97.1 368.1-26.9 204.3 5zM96 320c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm32-128c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm128-64c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm128 64c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32z',
+    "flecha": 'M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z'
+  };
+  function fa(nombre) {
+    var d = FA[nombre]; if (!d) return "";
+    return '<svg class="mui-ico" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>';
+  }
+
   var V = App.views = App.views || {};
   var C = App.CONTENT, esc = App.esc;
 
@@ -150,6 +166,7 @@ window.App = window.App || {};
           '<img src="icons/logo-blanco.svg" alt="" width="28" height="28">' +
           '<span><b>ConectaLSA</b><small>Lengua de Señas Argentina</small></span>' +
         '</a>' +
+        '<img class="muni-logo" src="img/muni/logo-muni-blanco.png" alt="Municipalidad de San Salvador de Jujuy" />' +
         '<button class="lp-btn lp-btn-mini" type="button" data-empezar>Entrar</button>' +
       '</div></header>' +
 
@@ -189,6 +206,26 @@ window.App = window.App || {};
         '<div class="lp-dato"><b>&lt; 1 MB</b><span>para empezar a usarla</span></div>' +
       '</div></div></section>' +
 
+      /* ---------------- FILETE DE LA GUARDA ---------------- */
+      '<div class="lp-filete" role="presentation"></div>' +
+
+      /* ---------------- ROL INSTITUCIONAL ---------------- */
+      '<section class="lp-sec tight"><div class="lp-wrap">' +
+        '<span class="lp-eyebrow">Quién hace qué</span>' +
+        '<h2>Una herramienta del Punto Digital, sostenida por la Municipalidad</h2>' +
+        '<div class="lp-rol">' +
+          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("home") + '</span><h3>El Punto Digital Jorge Cafrune</h3>' +
+            '<p>Es el espacio de inclusión digital de la Dirección de Innovación donde nació el proyecto: allí se grabaron ' +
+            'las señas con personas de la comunidad sorda y se prueba la app con chicos y docentes.</p></article>' +
+          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("users") + '</span><h3>La Municipalidad de San Salvador de Jujuy</h3>' +
+            '<p>Sostiene el espacio, el equipamiento y la articulación con escuelas. La app es gratuita, no tiene publicidad ' +
+            'y no pide datos personales: funciona en el celular de la familia, en la escuela y en el barrio.</p></article>' +
+          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("escudo") + '</span><h3>La comunidad sorda</h3>' +
+            '<p>Las 75 señas las enseñan personas sordas y las valida un segundo referente sordo. La app es una herramienta ' +
+            'de práctica: no reemplaza a un intérprete ni a un docente sordo.</p></article>' +
+        '</div>' +
+      '</div></section>' +
+
       /* ---------------- CÓMO FUNCIONA ---------------- */
       '<section class="lp-sec" id="lp-como"><div class="lp-wrap">' +
         '<span class="lp-eyebrow">Cómo funciona</span>' +
@@ -196,15 +233,15 @@ window.App = window.App || {};
         '<p class="lp-lead">No hay que crear una cuenta ni poner el correo. Se elige un nombre, un dibujito y listo: ' +
           'el progreso queda guardado en ese dispositivo.</p>' +
         '<div class="lp-pasos">' +
-          '<article class="lp-paso"><h3>Mirá el video</h3>' +
+          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("libro") + '</span><h3>Mirá el video</h3>' +
             '<p>Una persona sorda muestra la seña, de la cabeza a la cintura. Podés verla <b>lenta</b>, <b>repetirla</b> o ponerla <b>en espejo</b>.</p>' +
             '<div class="lp-paso-foto"><img src="img/landing-app-leccion.jpg" alt="Video de la seña con los controles de velocidad" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
-          '<article class="lp-paso"><h3>Practicá con la cámara</h3>' +
+          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("camara") + '</span><h3>Practicá con la cámara</h3>' +
             '<p>La cámara te muestra como en un espejo y sigue tu mano. <b>No graba y no manda nada</b>: la imagen se procesa en el mismo dispositivo.</p>' +
             '<div class="lp-paso-foto"><img src="img/landing-app-camara.jpg" alt="Pantalla de prueba de cámara con el botón Activar cámara y el estado de la mano" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
-          '<article class="lp-paso"><h3>Ganá estrellas</h3>' +
+          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("estrella-llena") + '</span><h3>Ganá estrellas</h3>' +
             '<p>Cada lección suma estrellas, racha de días y desafíos. Cuando terminás un nivel, desbloqueás dibujitos nuevos.</p>' +
             '<div class="lp-paso-foto"><img src="img/landing-app-niveles.jpg" alt="Niveles con estrellas y progreso" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
@@ -239,17 +276,20 @@ window.App = window.App || {};
           'Por eso acá nada se inventa: las señas las graban personas sordas y las revisan personas sordas. Cuando la revisión la hace ' +
           'la misma persona que grabó, la app lo aclara: <b>«revisión propia»</b>.</p>' +
         '<div class="lp-tarjetas">' +
-          '<div class="lp-tarjeta"><h3><span class="lp-tick">✓</span> Grabadas por personas sordas</h3>' +
+          '<div class="lp-tarjeta"><h3><span class="lp-tick" aria-hidden="true">' + fa("users") + '</span> Grabadas por personas sordas</h3>' +
             '<p>Los ' + n.videos + ' videos los filmaron personas sordas, con un encuadre pensado para que la mano se vea completa.</p>' +
             '<p><b>' + (n.videos - n.validados) + ' están pendientes de revisión</b>' + (n.validados ? ' y ' + n.validados + ' ya revisadas' : ' por un referente sordo') + '. La app lo dice en cada video, sin esconderlo.</p></div>' +
-          '<div class="lp-tarjeta"><h3><span class="lp-tick">✓</span> La cámara no mira la cara</h3>' +
+          '<div class="lp-tarjeta"><h3><span class="lp-tick" aria-hidden="true">' + App.ico("camara") + '</span> La cámara no mira la cara</h3>' +
             '<p>La cámara solo sigue <b>21 puntos de la mano</b> y guarda números, nunca imágenes. No reconoce el rostro, ni la edad, ni el género, ni las emociones.</p>' +
             '<p>La expresión de la cara la explica una persona y la evalúa un docente: la app no la corrige.</p></div>' +
-          '<div class="lp-tarjeta"><h3><span class="lp-tick">✓</span> Todo queda en el equipo</h3>' +
+          '<div class="lp-tarjeta"><h3><span class="lp-tick" aria-hidden="true">' + fa("escudo") + '</span> Todo queda en el equipo</h3>' +
             '<p>El progreso se guarda en el navegador del dispositivo. No hay servidores con datos de los chicos ni cuentas que se puedan filtrar.</p>' +
             '<p>Para el aula: se puede instalar en la computadora y usar sin internet.</p></div>' +
         '</div>' +
       '</div></section>' +
+
+      /* ---------------- FILETE DE LA GUARDA ---------------- */
+      '<div class="lp-filete alt" role="presentation"></div>' +
 
       /* ---------------- CITA ---------------- */
       '<section class="lp-cita"><div class="lp-wrap">' +
@@ -262,12 +302,12 @@ window.App = window.App || {};
         '<span class="lp-eyebrow">Preguntas frecuentes</span>' +
         '<h2>Lo que suelen preguntar</h2>' +
         '<div class="lp-faq">' +
-          '<details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratuita y no tiene publicidad ni compras adentro. La impulsa el Punto Digital Jorge Cafrune de la Municipalidad de San Salvador de Jujuy.</p></details>' +
-          '<details><summary>¿Necesito internet?</summary><p>Para abrirla la primera vez, sí. Después queda guardada y funciona sin conexión, incluso en computadoras del colegio. Los videos se guardan a medida que se miran.</p></details>' +
-          '<details><summary>¿Tengo que crear una cuenta?</summary><p>No. Se elige un nombre y un dibujito, y el progreso queda en ese dispositivo. No se pide correo, ni teléfono, ni la fecha de nacimiento.</p></details>' +
-          '<details><summary>¿Es lo mismo que un traductor de señas?</summary><p>No. ConectaLSA enseña señas: no traduce frases ni reemplaza a un intérprete. Para comunicarse de verdad hace falta una persona.</p></details>' +
-          '<details><summary>¿La cámara graba a mi hijo?</summary><p>No. La cámara se usa solo como espejo: la imagen se analiza en el mismo dispositivo y no se guarda ni se envía. La app no tiene acceso a la galería ni al micrófono.</p></details>' +
-          '<details><summary>¿Se puede usar en el aula?</summary><p>Sí. Los niveles están pensados para trabajarse de a uno o en grupo, y hay un modo para que un docente o un referente sordo cargue los videos. Los materiales para imprimir están en la sección de descargas.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("paleta") + '</span><span class="lp-faq-t">¿Cuánto cuesta?</span></summary><p>Nada. Es gratuita y no tiene publicidad ni compras adentro. La impulsa el Punto Digital Jorge Cafrune de la Municipalidad de San Salvador de Jujuy.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("calendario") + '</span><span class="lp-faq-t">¿Necesito internet?</span></summary><p>Para abrirla la primera vez, sí. Después queda guardada y funciona sin conexión, incluso en computadoras del colegio. Los videos se guardan a medida que se miran.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("users") + '</span><span class="lp-faq-t">¿Tengo que crear una cuenta?</span></summary><p>No. Se elige un nombre y un dibujito, y el progreso queda en ese dispositivo. No se pide correo, ni teléfono, ni la fecha de nacimiento.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("escudo") + '</span><span class="lp-faq-t">¿Es lo mismo que un traductor de señas?</span></summary><p>No. ConectaLSA enseña señas: no traduce frases ni reemplaza a un intérprete. Para comunicarse de verdad hace falta una persona.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("escudo") + '</span><span class="lp-faq-t">¿La cámara graba a mi hijo?</span></summary><p>No. La cámara se usa solo como espejo: la imagen se analiza en el mismo dispositivo y no se guarda ni se envía. La app no tiene acceso a la galería ni al micrófono.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("home") + '</span><span class="lp-faq-t">¿Se puede usar en el aula?</span></summary><p>Sí. Los niveles están pensados para trabajarse de a uno o en grupo, y hay un modo para que un docente o un referente sordo cargue los videos. Los materiales para imprimir están en la sección de descargas.</p></details>' +
         '</div>' +
       '</div></section>' +
 
@@ -296,6 +336,11 @@ window.App = window.App || {};
             '<li><a href="#/acerca">Acerca de la app</a></li>' +
             '<li><a href="#/cara">La cara también habla</a></li>' +
             '<li><a href="#/camara">¿Cómo te ve la cámara?</a></li></ul></div>' +
+        '</div>' +
+        '<div class="lp-muni">' +
+          '<div><img src="img/muni/logo-muni-blanco.png" alt="Municipalidad de San Salvador de Jujuy" /></div>' +
+          '<p><strong>Dirección de Innovación · Punto Digital Jorge Cafrune</strong>' +
+             'Municipalidad de San Salvador de Jujuy · Provincia de Jujuy, Argentina</p>' +
         '</div>' +
         '<div class="lp-firma"><span>Hecho en Jujuy, Argentina.</span><span>Versión ' + esc(App.VERSION || "") + '</span></div>' +
       '</div></footer>' +

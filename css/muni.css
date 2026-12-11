@@ -1,0 +1,319 @@
+/* =========================================================
+   ConectaLSA · Identidad institucional (Municipalidad de San Salvador de Jujuy)
+   ---------------------------------------------------------------------------
+   Archivo NUEVO. Se carga después de app.css y landing.css y sólo:
+     · redefine la paleta de marca con los colores oficiales medidos,
+     · agrega la guarda institucional como filete,
+     · agrega el logo municipal en la barra y en el pie.
+   NO cambia pantallas, textos, botones, videos, rutas ni lógica.
+   ---------------------------------------------------------------------------
+   Paleta (medida sobre la portada municipal del 29/10/2026):
+     bordó de acción  #A8123A   (72 usos en la portada)
+     bordó profundo   #8A0D2E
+     bordó claro      #FCEEF1
+     azul marino      #2D2A63   (de la guarda y del isotipo)
+     verde lima       #C5D52F   (sólo guarda y detalles)
+     naranja          #E9790B   (sólo guarda)
+     magenta          #E0218A   (sólo guarda)
+     turquesa         #1E9AB5   (sólo guarda)
+     texto            #222222 / #555555
+     fondo            #FFFFFF / #F6F7F7
+   Tipografía: se conserva Atkinson (elegida por accesibilidad) en los textos
+   de la app; Montserrat queda para la barra y los materiales institucionales.
+   ========================================================= */
+
+:root {
+  /* superficies */
+  --bg: #F7F6F7; --surface: #FFFFFF; --surface-2: #F3EEF0; --line: #E7DDE0;
+  /* texto */
+  --ink: #222222; --muted: #555555;
+  /* acción: bordó institucional */
+  --accent: #A8123A; --accent-ink: #FFFFFF; --accent-soft: #FCEEF1;
+  --accent-2: #C43E8E;
+  /* marca */
+  --brand: #2D2A63; --brand-2: #A8123A; --brand-3: #E9790B;
+  --brand-soft: #FCEEF1;
+  --grad: linear-gradient(135deg, #6E1022 0%, #A8123A 58%, #8A0D2E 100%);
+  --grad-soft: linear-gradient(135deg, #FDF7F8 0%, #FCEEF1 100%);
+  --grad-btn: linear-gradient(180deg, #B91B41 0%, #A8123A 100%);
+  /* acentos */
+  --celeste: #1E9AB5; --celeste-soft: #E5F3F6; --celeste-ink: #14606E;
+  --coral: #A8123A; --coral-soft: #FCEEF1;
+  --sun: #C5D52F; --sun-soft: #F6F8DC;
+  /* estados: se conservan los significados (verde bien, rojo mal) */
+  --good: #0F6B45; --good-soft: #DFF2E7; --bad: #A8231B; --bad-soft: #FBE6E3;
+  --warn: #8A5A00; --warn-soft: #FFF4DE;
+  /* niveles: familia institucional, todos con contraste AA sobre blanco */
+  --s1: #A8123A; --s2: #C43E8E; --s3: #2D2A63; --s4: #B45309;
+  --s5: #8A0D2E; --s6: #6E1099; --s7: #14606E;
+  /* formas: radios institucionales (10 tarjetas · 8 imágenes · 999 píldoras) */
+  --r: 16px; --r-sm: 10px;
+  --shadow: 0 1px 2px rgba(34,34,34,.05), 0 10px 26px -16px rgba(34,34,34,.24);
+  --shadow-lg: 0 2px 4px rgba(34,34,34,.05), 0 16px 36px -18px rgba(168,18,58,.26);
+  --glow: 0 0 0 3px rgba(168,18,58,.20);
+}
+
+/* Modo oscuro: misma familia, contraste conservado */
+:root[data-theme="dark"] {
+  --bg: #14121A; --surface: #1E1B26; --surface-2: #2A2533; --line: #3C3547;
+  --ink: #F3EFF4; --muted: #B9AEB8;
+  --accent: #FF8A9B; --accent-ink: #1A0E12; --accent-soft: #3A1B24;
+  --accent-2: #E58BC0;
+  --brand: #C9C7F0; --brand-soft: #2A2340;
+  --grad: linear-gradient(135deg, #3A0F1A 0%, #6E1226 58%, #8E1B3A 100%);
+  --grad-soft: linear-gradient(135deg, #221C28 0%, #2A2130 100%);
+  --grad-btn: linear-gradient(180deg, #FF93A3 0%, #E8607A 100%);
+  --celeste: #6FD3E8; --celeste-soft: #14242E; --celeste-ink: #6FD3E8;
+  --sun: #DCE86A; --sun-soft: #2C2E12;
+}
+
+/* Barra de la app: azul marino institucional en todos los modos.
+   (En modo oscuro la marca se aclara para el texto, pero la barra
+   tiene que seguir siendo oscura para que el logo blanco se vea.) */
+:root { --navy-bar: #2D2A63; }
+:root[data-theme="dark"] { --navy-bar: #1B1840; }
+
+/* ---------------------------------------------------------
+   Guarda institucional
+   La tira oficial es 480 × 80 (proporción 6:1). Se usa SIEMPRE como
+   banda delgada en un borde: nunca detrás de texto ni de un video.
+   --------------------------------------------------------- */
+:root { --guarda: url("../img/muni/guarda-tira.png"); }
+
+.topbar {
+  position: relative;
+  background: var(--navy-bar);         /* azul marino #2D2A63 */
+}
+
+/* filete con la guarda sobre la barra */
+.topbar::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: #2D2A63 var(--guarda) center / cover no-repeat;
+}
+
+/* logo municipal en la barra, en negativo (sobre azul marino) */
+.topbar .muni-logo {
+  height: 34px; width: auto; margin-left: 12px; flex: 0 0 auto;
+  opacity: .96; display: block;
+}
+@media (max-width: 900px) { .topbar .muni-logo { height: 26px; margin-left: 8px; } }
+/* En pantallas angostas el logo no entra sin empujar la barra: se achica
+   y, por debajo de 480 px, cede su lugar (queda en el pie y en «Acerca de»). */
+@media (max-width: 620px) { .topbar .brand-text small { display: none; } }
+@media (max-width: 520px) { .topbar .muni-logo { height: 24px; margin-left: 0; } }
+@media (max-width: 480px) { .topbar .muni-logo { display: none; } }
+
+/* Logo municipal en la barra de la presentación. Va con las mismas reglas
+   que el de la app, para que nunca dependa de una sola declaración. */
+.lp-header { position: sticky; background: linear-gradient(90deg, #6E1022 0%, #A8123A 62%, #8A0D2E 100%); }
+.lp-header .muni-logo { height: 30px; width: auto; max-height: 34px; flex: 0 0 auto; display: block; }
+@media (max-width: 640px) { .lp-header .muni-logo { height: 22px; max-height: 24px; } }
+
+/* ---------------------------------------------------------
+   Anillo «Meta de hoy»: el azul histórico (#0A3F94) no pertenece a la
+   paleta municipal. Se pasa a azul marino institucional, conservando
+   tamaño, grosor y la lectura del número dentro.
+   --------------------------------------------------------- */
+.ring > span { background: #2D2A63; }
+:root[data-theme="dark"] .ring > span { background: #1B1840; color: #F3EFF4; }
+.hello .ring > span { background: #2D2A63; color: #fff; }
+:root[data-theme="dark"] .hello .ring > span { background: #1B1840; color: #F3EFF4; }
+
+/* El botón blanco de la tarjeta de bienvenida, con texto bordó */
+.hello .btn { color: #A8123A; }
+.hello .btn:hover { background: #FDF2F4; }
+:root[data-theme="dark"] .hello .btn { color: #8A0D2E; }
+
+/* ---------------------------------------------------------
+   Botones principales de la presentación
+   --------------------------------------------------------- */
+.lp-btn-mini, .lp-btn-solido { color: #A8123A; }
+.lp-btn-mini:hover, .lp-btn-solido:hover { background: #FDF2F4; }
+
+/* Filete de la guarda en la barra de la presentación (mismo recurso que la app) */
+.lp-header::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: #2D2A63 var(--guarda) center / cover no-repeat;
+}
+
+/* ---------------------------------------------------------
+   Ficha institucional (pie de «Acerca de»)
+   --------------------------------------------------------- */
+.muni-ficha {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 18px 0 8px; padding: 16px 18px; border-radius: 12px;
+  background: #F7F6F7; border-left: 4px solid #A8123A;
+}
+.muni-ficha img { height: 34px; width: auto; max-height: 40px; flex: 0 0 auto; }
+.muni-ficha p { margin: 0; font-size: .86rem; line-height: 1.55; color: #555555; }
+.muni-ficha strong { color: #2D2A63; }
+.muni-sello {
+  display: inline-block; margin-top: 6px; font-size: .7rem; letter-spacing: .09em;
+  text-transform: uppercase; color: #A8123A;
+}
+
+/* ---------------------------------------------------------
+   Presentación: portada y pie institucionales
+   --------------------------------------------------------- */
+.lp-hero { background: linear-gradient(160deg, #6E1022 0%, #8A0D2E 40%, #A8123A 70%, #C43E8E 100%); }
+
+.lp-muni {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  flex-wrap: wrap; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.18);
+  color: #fff;
+}
+.lp-muni img { height: 40px; width: auto; }
+.lp-muni p { margin: 0; font-size: .86rem; line-height: 1.5; opacity: .88; }
+.lp-muni strong { display: block; font-size: .95rem; margin-bottom: 2px; }
+
+/* Bloque «Quién hace qué»: Punto Digital, Municipalidad y comunidad sorda */
+.lp-rol {
+  display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  padding: 26px 0;
+}
+.lp-rol article {
+  background: #FFFFFF; border-left: 4px solid #A8123A; border-radius: 12px;
+  padding: 18px 20px; box-shadow: 0 1px 2px rgba(34,34,34,.05), 0 10px 26px -18px rgba(34,34,34,.28);
+}
+.lp-rol h3 { margin: 0 0 6px; font-size: 1rem; color: #2D2A63; }
+.lp-rol p { margin: 0; font-size: .88rem; line-height: 1.55; color: #555555; }
+
+/* Píldora «Lengua de Señas Argentina · Jujuy» de la portada:
+   el celeste de antes y el punto verde neón no son de la paleta. */
+.lp-kicker { color: #FFE6EC; }
+.lp-kicker .dot { background: #C5D52F; box-shadow: 0 0 0 4px rgba(197,213,47,.22); }
+
+/* Pie de la presentación: azul marino institucional (antes azul profundo) */
+.lp-pie { background: #1F1C46; color: #D9D3E4; }
+.lp-pie h4 { color: #fff; }
+.lp-pie a { color: #EFE9F2; }
+.lp-pie a:hover { color: #fff; }
+.lp-pie .lp-firma { border-top-color: rgba(255,255,255,.16); }
+
+/* =========================================================
+   TIPOGRAFÍA INSTITUCIONAL
+   La Municipalidad usa Montserrat en todo su sitio. Acá se usa en las
+   piezas de presentación (barra, títulos, números, botones y pie), y se
+   mantiene Atkinson Hyperlegible en los textos de lectura de la app:
+   es la elegida para que lean chicos con baja visión.
+   ========================================================= */
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat/montserrat-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat/montserrat-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat/montserrat-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat/montserrat-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root { --font-marca: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+/* Barra de la app y de la presentación */
+.topbar, .brand-text, .topstats, .mainnav,
+.lp-header, .lp-marca, .lp-btn-mini { font-family: var(--font-marca); }
+.topbar .brand-text strong, .lp-marca b { font-weight: 700; letter-spacing: -.01em; }
+.brand-text small, .lp-marca small { font-weight: 600; letter-spacing: .13em; }
+
+/* Presentación: títulos, números y botones (los párrafos siguen en Atkinson) */
+.landing h1, .landing h2, .landing h3, .landing h4,
+.lp-eyebrow, .lp-kicker, .lp-dato b, .lp-dato span,
+.lp-btn, .lp-cierre h2, .lp-cierre p, .lp-paso::before,
+.lp-pie h4, .lp-firma { font-family: var(--font-marca); }
+.landing h1, .landing h2 { font-weight: 800; letter-spacing: -.022em; }
+.landing h3 { font-weight: 700; }
+.lp-eyebrow, .lp-kicker { font-weight: 700; }
+.lp-dato b { font-weight: 800; }
+.lp-btn { font-weight: 700; }
+
+/* La app: títulos de pantalla y de tarjeta con Montserrat; el texto de
+   lectura (párrafos, listas, formularios) sigue en Atkinson. */
+.hello h1, .hello .eyebrow, h1, h2, .card > h3, .section-title h2,
+.lvl-body strong, .lvl-n, .lvl-stars, .sc-label, .stat strong, .btn { font-family: var(--font-marca); }
+h1, h2, .section-title h2 { font-weight: 800; letter-spacing: -.018em; }
+.card > h3, .lvl-body strong { font-weight: 700; }
+.btn { font-weight: 700; letter-spacing: .01em; }
+
+/* =========================================================
+   GUARDA EN LUGARES ESTRATÉGICOS
+   La guarda es 480 × 80 (proporción 6:1). Siempre como banda finita:
+   nunca detrás de un texto ni de un video.
+     · 6 px arriba de la barra (app y presentación)
+     · 10 px entre la cinta de números y «Quién hace qué»
+     · 10 px antes de la cita, como separador de secciones
+     · 8 px arriba del pie institucional de la presentación
+   En el celular bajan a la mitad para no comerse la pantalla.
+   ========================================================= */
+.lp-filete {
+  height: 10px; border-radius: 0;
+  background: var(--navy-bar) var(--guarda) center / cover no-repeat;
+}
+.lp-filete.alt { margin: 0 0 -1px; }
+@media (max-width: 640px) { .lp-filete { height: 6px; } }
+
+/* filete sobre el pie institucional */
+.lp-muni { position: relative; border-top: 0; margin-top: 6px; }
+.lp-muni::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: #2D2A63 var(--guarda) center / cover no-repeat;
+  opacity: .95;
+}
+.lp-muni { padding-top: 30px; }
+
+/* =========================================================
+   ÍCONOS INSTITUCIONALES (Font Awesome Free 5 · CC BY 4.0)
+   ========================================================= */
+.mui-ico { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; fill: currentColor; }
+
+/* «Quién hace qué»: ícono arriba de cada tarjeta */
+.lp-rol-ico {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+  margin-bottom: 12px; font-size: 1.05rem; color: #A8123A; background: #FCEEF1;
+  box-shadow: 0 0 0 1px rgba(168,18,58,.10) inset;
+}
+.lp-rol-ico .mui-ico { width: 1.15em; height: 1.15em; }
+:root[data-theme="dark"] .lp-rol-ico { color: #FF8A9B; background: #3A1B24; }
+
+/* «Cómo funciona»: ícono en el paso */
+.lp-paso-ico {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
+  color: #A8123A; background: #FCEEF1; margin-bottom: 2px;
+}
+.lp-paso-ico .ico { width: 20px; height: 20px; }
+.lp-paso-ico svg { width: 20px; height: 20px; }
+:root[data-theme="dark"] .lp-paso-ico { color: #FF8A9B; background: #3A1B24; }
+
+/* Preguntas frecuentes: ícono a la izquierda del título */
+.lp-faq summary { align-items: center; gap: 10px; }
+.lp-faq-ico { margin-right: 0; }
+.lp-faq-ico {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none;
+  color: #A8123A; margin-right: 2px;
+}
+.lp-faq-ico .mui-ico { width: 16px; height: 16px; }
+.lp-faq-t { flex: 1 1 auto; }
+:root[data-theme="dark"] .lp-faq-ico { color: #FF8A9B; }
+
+/* La cita: azul marino institucional y acento lima (antes azul y amarillo) */
+.lp-cita { background: linear-gradient(135deg, #1B1840, #2D2A63 62%, #3A3470); }
+.lp-cita blockquote b { color: #DCE86A; }
+.lp-cita cite { color: #CFC9E0; }
+
+/* Ícono de las tarjetas de confianza */
+.lp-tarjeta h3 .lp-tick {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+  border-radius: 8px; background: #FCEEF1; color: #A8123A;
+}
+.lp-tarjeta h3 .lp-tick .mui-ico { width: 13px; height: 13px; }
+.lp-tarjeta h3 .lp-tick svg { width: 15px; height: 15px; }
+:root[data-theme="dark"] .lp-tarjeta h3 .lp-tick { background: #3A1B24; color: #FF8A9B; }
+
+/* Los títulos de las secciones con ícono no deben cortarse con
+   ninguna tipografía nueva: se deja aire arriba y abajo. */
+.lp-rol article, .lp-tarjeta { overflow: visible; }
+.lp-tarjeta h3 { flex-wrap: wrap; row-gap: 6px; }
+.lp-rol h3 { line-height: 1.25; }
+
+/* Espacio entre el texto y la guarda cuando la guarda cierra una sección */
+.lp-filete { margin: 0; }
+
+/* El titular de la portada conserva exactamente la caja del diseño original
+   (549 × 178 px a 1280): de Montserrat sólo cambia el dibujo de la letra,
+   no el tamaño, el interlineado ni el espaciado. No hace falta tocarlo:
+   la regla de landing.css (.lp-hero h1) ya se aplica con la letra nueva. */
