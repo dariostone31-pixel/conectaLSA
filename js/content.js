@@ -60,7 +60,7 @@ window.App = window.App || {};
     { id: "mano", ico: "✋", title: "Tu mano dominante", short: "Usá siempre la misma.",
       body: ["La mano dominante es la que más usás (con la que escribís). Hace las señas de una mano y el deletreo.", "Si sos zurdo o zurda, señá con la izquierda: es correcto.", "Lo importante es no cambiar de mano en medio de una conversación.", "En Ajustes podés elegir tu mano dominante y ver los videos en espejo."] },
     { id: "camara", ico: "📷", title: "Practicar con la cámara", short: "Luz de frente y la mano en el recuadro.",
-      body: ["Buscá luz de frente (una ventana o una lámpara delante tuyo, no detrás).", "Mostrá la mano completa dentro del recuadro, sin tapar dedos.", "La app te avisa si hay poca luz o si estás muy cerca o muy lejos.", "La cámara **nunca graba**: analiza cada imagen en el momento y la descarta.", "Si sabés que la hacés bien y no te reconoce, no es tu culpa: tocá «Marcar como lograda»."] }
+      body: ["Buscá luz de frente (una ventana o una lámpara delante tuyo, no detrás).", "Mostrá la mano completa dentro del recuadro, sin tapar dedos.", "La app te avisa si hay poca luz o si estás muy cerca o muy lejos.", "La cámara de práctica **no graba**: analiza cada imagen en el momento y la descarta. (El Modo referente es aparte: ahí se graba a propósito, con la clave y con aviso.)", "Si sabés que la hacés bien y no te reconoce, no es tu culpa: tocá «Marcar como lograda»."] }
   ];
 
   /* Imágenes de los consejos («Para señar mejor»).
@@ -86,16 +86,16 @@ window.App = window.App || {};
 
   /* ---------- Niveles (equivalentes funcionales a los de ComuSeñas, organización propia) ---------- */
   C.LEVELS = [
-    { id: "vocales", n: 1, title: "Vocales", ico: "🅰️", color: "#A8123A", tip: "mano", groups: [["A", "E", "I"], ["O", "U"]] },
+    { id: "vocales", n: 1, title: "Vocales", ico: "🅰️", color: "#C5D52F", tip: "mano", groups: [["A", "E", "I"], ["O", "U"]] },
     { id: "colores", n: 2, title: "Colores", ico: "🎨", color: "#C43E8E", tip: "parametros", groups: [["rojo", "azul", "amarillo", "verde"], ["blanco", "negro", "gris", "marron"], ["naranja", "violeta", "rosa", "celeste"]] },
     { id: "dias", n: 3, title: "Días de la semana", ico: "📆", color: "#2D2A63", tip: "espacio", groups: [["lunes", "martes", "miercoles", "jueves"], ["viernes", "sabado", "domingo"]] },
     { id: "saludos1", n: 4, title: "Saludos y cortesía 1", ico: "👋", color: "#B45309", tip: "cara", groups: [["hola", "chau", "buen-dia"], ["buenas-tardes", "buenas-noches", "como-estas", "bien"]] },
-    { id: "cons1", n: 5, title: "Consonantes B a G", ico: "🔡", color: "#A8123A", tip: "camara", groups: [["B", "C", "D"], ["F", "G"]] },
-    { id: "cons2", n: 6, title: "Consonantes H a M", ico: "🔡", color: "#8A0D2E", tip: "mano", groups: [["H", "J", "K"], ["L", "M"]] },
-    { id: "cons3", n: 7, title: "Consonantes N a S", ico: "🔡", color: "#A8123A", tip: "espacio", groups: [["N", "Ñ", "P", "Q"], ["R", "S", "ll", "rr"]] },
+    { id: "cons1", n: 5, title: "Consonantes B a G", ico: "🔡", color: "#C5D52F", tip: "camara", groups: [["B", "C", "D"], ["F", "G"]] },
+    { id: "cons2", n: 6, title: "Consonantes H a M", ico: "🔡", color: "#B4C42A", tip: "mano", groups: [["H", "J", "K"], ["L", "M"]] },
+    { id: "cons3", n: 7, title: "Consonantes N a S", ico: "🔡", color: "#DCE77A", tip: "espacio", groups: [["N", "Ñ", "P", "Q"], ["R", "S", "ll", "rr"]] },
     { id: "cons4", n: 8, title: "Consonantes T a Z", ico: "🔡", color: "#2D2A63", tip: "camara", groups: [["T", "V", "W"], ["X", "Y", "Z"]] },
-    { id: "meses", n: 9, title: "Meses del año", ico: "🗓️", color: "#8A0D2E", tip: "parametros", groups: [["enero", "febrero", "marzo", "abril"], ["mayo", "junio", "julio", "agosto"], ["septiembre", "octubre", "noviembre", "diciembre"]] },
-    { id: "saludos2", n: 10, title: "Saludos y cortesía 2", ico: "🤝", color: "#14606E", tip: "cara", groups: [["gracias", "por-favor", "perdon", "de-nada"], ["mucho-gusto", "me-llamo", "como-te-llamas", "nos-vemos"]] }
+    { id: "meses", n: 9, title: "Meses del año", ico: "🗓️", color: "#0F766E", tip: "parametros", groups: [["enero", "febrero", "marzo", "abril"], ["mayo", "junio", "julio", "agosto"], ["septiembre", "octubre", "noviembre", "diciembre"]] },
+    { id: "saludos2", n: 10, title: "Saludos y cortesía 2", ico: "🤝", color: "#C5D52F", tip: "cara", groups: [["gracias", "por-favor", "perdon", "de-nada"], ["mucho-gusto", "me-llamo", "como-te-llamas", "nos-vemos"]] }
   ];
   // Normaliza ids de los grupos y arma las lecciones: una por grupo + «Desafío del nivel».
   C.LEVELS.forEach(function (lv) {

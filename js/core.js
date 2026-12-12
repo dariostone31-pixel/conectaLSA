@@ -167,19 +167,34 @@ window.App = window.App || {};
       return '<div class="beta-note compact" role="note"><strong><span class="ico">' + App.ico("informacion") + '</span> Contenido en revisión.</strong> ' +
         (ids
           ? (faltanVideos ? "En este nivel hay " + conVideo + ". Donde falta el video, el desafío es de memoria: pedile a una persona sorda o a tu docente que te muestre las señas."
-                          : "En este nivel los videos ya están cargados. Validados por un segundo referente: " + validados + ".")
+                          : "En este nivel los videos ya están cargados; falta la validación de un segundo referente: " + validados + ".")
           : (faltanVideos ? "Hay " + conVideo + ". Mientras falta el video, el desafío es de memoria: pedile a una persona sorda o a tu docente que te muestre las señas."
-                          : "Los " + s.total + " videos ya están cargados. Validados por un segundo referente: " + validados + ".")) + '</div>';
+                          : "Los " + s.total + " videos ya están cargados; falta la validación de un segundo referente: " + validados + ".")) + '</div>';
     }
     var cuerpo = faltanVideos
       ? '<p>Los videos de las señas los graban y validan <strong>personas sordas referentes</strong>. En este momento hay <strong>' + conVideo + '</strong>.</p>' +
         '<p>Mientras tanto podés recorrer los niveles, practicar el deletreo y autoevaluarte. Para aprender cada seña, pedile a una persona sorda o a tu docente que te la muestre.</p>'
-      : '<p>Los <strong>' + s.total + ' videos de las señas ya están cargados</strong>. Un <strong>segundo referente sordo</strong> revisa cada uno y deja constancia de cuáles quedaron validados: <strong>' + validados + '</strong>.</p>' +
-        '<p>La app se usa con normalidad. El detalle de lo revisado en este equipo está en «Acerca de».</p>';
+      : '<p>Los <strong>' + s.total + ' videos de las señas ya están cargados</strong>. Lo que falta no es el video: es la <strong>validación de un segundo referente sordo</strong>, que revisa cada uno y deja constancia. Validados hasta ahora: <strong>' + validados + '</strong>.</p>' +
+        '<p>Mientras no estén validados, cada video lo dice con la etiqueta «Pendiente de validación». La app se usa con normalidad. El detalle está en «Acerca de».</p>';
     return '<div class="beta-note" role="note"><strong><span class="ico">' + App.ico("informacion") + '</span> Contenido en revisión</strong>' + cuerpo +
       '<a class="link small" href="#/acerca">Ver el estado del contenido</a></div>';
   };
   App.betaNote = App.avisoContenido;   // nombre anterior, por compatibilidad
+
+  /* ---------------------------------------------------------
+     Firma institucional discreta.
+     Va al pie de las pantallas educativas (bienvenida, niveles y
+     lección) para que se reconozca de dónde sale la app sin tapar
+     nada ni competir con los avatares y las estrellas.
+     Si la pantalla es de la presentación pública, no se usa: ahí el
+     pie institucional completo es otro.
+     --------------------------------------------------------- */
+  App.firmaMuni = function (conLogo) {
+    return '<div class="firma-muni" role="contentinfo">' +
+      (conLogo ? '<img src="img/muni/icono-muni.png" alt="" width="22" height="22" aria-hidden="true">' : '') +
+      '<span>Un proyecto de la <strong>Dirección de Innovación</strong> · ' +
+      'Municipalidad de San Salvador de Jujuy</span></div>';
+  };
 
   /* ---------- Avatares (se desbloquean con estrellas) ---------- */
   App.AVATARS = [

@@ -41,8 +41,9 @@ window.App = window.App || {};
         '<div class="field"><span>¿Con qué mano escribís?</span>' + seg("hand", [["right", "Derecha"], ["left", "Izquierda"]], "right") + '<small class="muted">Si sos zurdo/a, mostramos los videos en espejo para que sea más fácil copiarlos.</small></div>' +
         '<div class="field"><span>¿Cuánto querés practicar por día?</span>' + seg("goal", [[20, "5 min"], [30, "10 min"], [50, "15 min"]], 30) + '</div>' +
         '<button class="btn big block" type="submit">Empezar</button>' +
-        '<p class="small muted center" style="margin:0">Tu progreso queda guardado solo en este dispositivo. La cámara nunca graba.<br/><a href="#/privacidad">Política de privacidad</a></p>' +
-      '</form>' + (first ? '<p class="center small"><a href="#/perfil-importar">Ya tengo una copia de seguridad</a></p>' : "") + '</section>';
+        '<p class="small muted center" style="margin:0">Tu progreso queda guardado solo en este dispositivo. La cámara de práctica no graba: analiza y descarta cada imagen.<br/><a href="#/privacidad">Política de privacidad</a></p>' +
+      '</form>' + (first ? '<p class="center small"><a href="#/perfil-importar">Ya tengo una copia de seguridad</a></p>' : "") +
+      App.firmaMuni(first) + '</section>';
     bindPicker(root, function (a) { f.avatar = a; });
     bindSeg(root, "hand", function (v) { f.hand = v; });
     bindSeg(root, "goal", function (v) { f.goal = +v; });
@@ -328,13 +329,13 @@ window.App = window.App || {};
         '<li><span class="ico">' + App.ico("mano") + '</span> La cámara reconoce ' + App.cant(ai, "seña", "señas") + ' (forma de la mano)</li></ul></div>' +
       '<div class="card"><span class="eyebrow">Compromisos</span><ul>' +
         '<li><strong>Las señas las enseñan personas sordas.</strong> Cada video muestra quién la seña y quién la validó (Ley 27.710).</li>' +
-        '<li><strong>La cámara nunca graba.</strong> Analiza cada imagen en el equipo y la descarta. No se envía nada a internet.</li>' +
+        '<li><strong>La cámara de práctica no graba.</strong> Analiza cada imagen en el equipo y la descarta; no se envía nada a internet. En el <strong>Modo referente</strong>, el equipo que produce los videos sí puede grabar a propósito, con la clave y con aviso previo: ese archivo queda en el equipo.</li>' +
         '<li><strong>Sin cuentas en internet, sin publicidad y sin analíticas.</strong> Cada persona entra con su perfil en este equipo y, si quiere, con un PIN. El progreso es tuyo: podés descargarlo y borrarlo.</li>' +
         '<li><strong>Si la cámara no te reconoce, no es tu culpa.</strong> Siempre podés autoevaluarte y seguir.</li>' +
-        '<li><strong>Funciona sin internet</strong> una vez abierta (instalable como app).</li>' +
+        '<li><strong>Funciona sin internet</strong> después de la primera apertura con conexión (se puede instalar como app). Los videos se ven a medida que se miran; para un lugar sin red, en Ajustes se bajan los 75 de una vez.</li>' +
         '<li>Accesible: textos grandes, alto contraste, sin depender del sonido, navegable con teclado.</li></ul></div>' +
       '<div class="card"><span class="eyebrow">Privacidad</span><p>Esta app no pide correo ni contraseña: el acceso es local y sin registro. No tiene publicidad, ' +
-      'no mide el uso y la cámara nunca graba. El progreso queda en este dispositivo.</p><p style="margin:0"><a class="btn alt" href="#/privacidad"><span class="ico">' +
+      'no mide el uso y la cámara de práctica no graba (la única excepción es el Modo referente, que avisa antes). El progreso queda en este dispositivo.</p><p style="margin:0"><a class="btn alt" href="#/privacidad"><span class="ico">' +
       App.ico("candado") + '</span> Leer la política de privacidad completa</a></p></div>' +
       '<div class="card"><span class="eyebrow">Para mostrar</span><p>¿Tenés que presentar la app en una escuela, en una jornada o en el municipio? ' +
       'Hay una página de presentación con las capturas de la app, los números y las respuestas a las preguntas más comunes. Se abre sin crear perfil.</p>' +
@@ -342,6 +343,10 @@ window.App = window.App || {};
       '<div class="muni-ficha">' +
         '<img src="img/muni/logo-muni.png" alt="Municipalidad de San Salvador de Jujuy">' +
         '<p><strong>Dirección de Innovación</strong> · Punto Digital Jorge Cafrune<br/>' +
+        'Av. Snopek esquina Pampa Blanca · B° Alto Comedero<br/>' +
+        '<a href="tel:+5493883112736">Innovación: 388 311 2736</a> · ' +
+        '<a href="tel:+543884438007">Punto Digital: 388 443 8007</a><br/>' +
+        '<a href="https://www.facebook.com/PDJorgeCafrune" target="_blank" rel="noopener">Punto Digital Jorge Cafrune en Facebook</a><br/>' +
         'Municipalidad de San Salvador de Jujuy · Provincia de Jujuy, Argentina<br/>' +
         '<span class="muni-sello">Identidad institucional · Manual 2026 v1.2</span></p>' +
       '</div>' +
@@ -358,7 +363,7 @@ window.App = window.App || {};
       '<h1 style="margin-top:10px">Política de privacidad</h1>' +
       '<p class="muted small">Versión ' + P.version + ' · ' + P.fecha + '</p>' +
       '<div class="card"><p><strong>En una frase:</strong> ConectaLSA no pide correo ni contraseña, no tiene publicidad, no mide el uso y la cámara ' +
-      'nunca graba. Todo lo que guarda queda en este dispositivo.</p>' +
+      'de práctica no graba nada. La única excepción es el Modo referente, donde el equipo que produce los videos graba a propósito y queda guardado en su equipo. Todo lo que guarda la app queda en este dispositivo.</p>' +
       '<p class="small muted" style="margin:0">Responsable: ' + P.responsable + '</p></div>';
 
     P.secciones.forEach(function (sec, i) {

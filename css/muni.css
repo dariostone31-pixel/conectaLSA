@@ -317,3 +317,326 @@ h1, h2, .section-title h2 { font-weight: 800; letter-spacing: -.018em; }
    (549 × 178 px a 1280): de Montserrat sólo cambia el dibujo de la letra,
    no el tamaño, el interlineado ni el espaciado. No hace falta tocarlo:
    la regla de landing.css (.lp-hero h1) ya se aplica con la letra nueva. */
+
+/* ---------------------------------------------------------------
+   Portada: el titular no se monta sobre los teléfonos y la solapa
+   "75 videos" baja, en verde municipal, con aire debajo.
+   --------------------------------------------------------------- */
+.landing .lp-hero .lp-wrap > div:first-child { position: relative; z-index: 2; }
+.landing .lp-hero .lp-phones { z-index: 1; }
+.landing .lp-hero h1 { max-width: 15ch; }
+@media (min-width: 900px) { .landing .lp-hero h1 { max-width: 15.5ch; } }
+
+/* La solapa "75 videos": verde municipal y por debajo de las capturas,
+   centrada. La fila de teléfonos reserva el lugar para que no se apoye
+   sobre ninguno. */
+.landing .lp-phones { padding-bottom: 0; }
+.landing .lp-phones .lp-flota {
+  left: 0; right: 0; margin-inline: auto; transform: none;
+  top: calc(100% + 48px); bottom: auto;
+  padding: 11px 20px 11px 12px; gap: 11px; border-radius: 16px;
+  width: max-content; max-width: 100%; text-align: left;
+  background: #EAF3EE; color: #14522F;
+  box-shadow: 0 18px 40px -22px rgba(20,82,47,.55), 0 0 0 1px #CBE3D4;
+}
+.landing .lp-phones .lp-flota-ico { background: #1E7A4B; color: #fff; }
+.landing .lp-phones .lp-flota small { color: #3D6B52; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota { background: #16352A; color: #DDF3E7; box-shadow: 0 18px 40px -22px rgba(0,0,0,.8), 0 0 0 1px #2A5541; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota-ico { background: #2FA36A; color: #08251A; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota small { color: #A9CDBC; }
+
+/* Aire abajo para la solapa verde */
+.landing .lp-hero { padding-bottom: 132px; }
+@media (max-width: 900px) { .landing .lp-hero { padding-bottom: 118px; } }/* ---------------------------------------------------------------
+   Portada, tres cosas:
+   1) el titular no se monta sobre las capturas;
+   2) la solapa "75 videos" baja, en verde municipal;
+   3) el aire justo abajo de las capturas para que la solapa no las tape.
+   --------------------------------------------------------------- */
+.landing .lp-hero .lp-wrap > div:first-child { position: relative; z-index: 2; }
+.landing .lp-hero .lp-phones { z-index: 1; }
+
+/* El titular conserva el tamaño del diseño (57,6 px a 1280) y no se sale
+   de su columna: en pantallas angostas baja de línea. */
+.landing .lp-hero h1 { line-height: 1.06; max-width: 100%; }
+/* En dos columnas (desde 940 px) el titular se ajusta al ancho real de
+   su columna para no tocar las capturas. A 1280 queda en 549 px de caja,
+   igual que el diseño. */
+@media (min-width: 940px) { .landing .lp-hero h1 { font-size: clamp(2.3rem, 2.9vw + .6rem, 3.05rem); max-width: 100%; } }
+
+/* 2) La solapa: verde municipal, debajo de las capturas y centrada */
+.landing .lp-phones .lp-flota {
+  left: 0; right: 0; margin-inline: auto; transform: none;
+  top: calc(100% + 44px); bottom: auto;
+  padding: 11px 20px 11px 12px; gap: 11px; border-radius: 16px;
+  width: max-content; max-width: 100%; text-align: left;
+  background: #EAF3EE; color: #14522F;
+  box-shadow: 0 18px 40px -22px rgba(20,82,47,.55), 0 0 0 1px #CBE3D4;
+}
+.landing .lp-phones .lp-flota-ico { background: #1E7A4B; color: #fff; }
+.landing .lp-phones .lp-flota small { color: #3D6B52; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota { background: #16352A; color: #DDF3E7; box-shadow: 0 18px 40px -22px rgba(0,0,0,.8), 0 0 0 1px #2A5541; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota-ico { background: #2FA36A; color: #08251A; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota small { color: #A9CDBC; }
+
+/* 3) Aire abajo para que la solapa entre completa antes de la cinta */
+.landing .lp-hero { padding-bottom: 128px; }
+@media (max-width: 900px) { .landing .lp-hero { padding-bottom: 112px; } }
+
+
+
+
+/* 4) El titular vuelve al tamaño y al corte de línea del diseño original
+   (57,6 px, 15,5 caracteres): conserva exactamente su caja de 549 × 178 px.
+   Como ese titular es más ancho que el que había quedado, la fila de
+   capturas se reduce en la misma proporción (80 %) y se corre a la derecha,
+   así el texto siempre termina antes de que empiece el primer teléfono. */
+@media (min-width: 1200px) {
+  .landing .lp-hero h1 { font-size: 3.6rem; line-height: 1.03; max-width: 15.5ch; }
+  .landing .lp-phone { width: 200px; }
+  .landing .lp-phone-2, .landing .lp-phone-3 { margin-left: -50px; }
+  .landing .lp-phones { justify-content: flex-end; }
+}
+
+/* =========================================================
+   PIE INSTITUCIONAL BORDÓ (como el del portal municipal)
+   El portal usa un degradado bordó que va de #A81A3B (izquierda) a
+   #E8455C (derecha), con el nombre del municipio, el contacto y los
+   accesos. Acá se repite ese esquema, con los datos confirmados en
+   sansalvadordejujuy.gob.ar y los íconos adjuntos.
+   ========================================================= */
+.lp-pie {
+  background: linear-gradient(100deg, #A3183A 0%, #B42445 55%, #C22F4B 100%);
+  color: #FBEDF0; position: relative;
+}
+
+.lp-pie h4 { color: #fff; opacity: .95; }
+.lp-pie a { color: #fff; }
+.lp-pie a:hover { color: #FFE3E8; text-decoration: underline; }
+.lp-pie .lp-pie-muni { margin: 0; max-width: 36ch; color: #FBEDF0; }
+.lp-pie-grid { row-gap: 30px; }
+.lp-pie .lp-firma { border-top-color: rgba(255,255,255,.28); color: #FFE3E8; }
+
+/* Contacto: cada dato con su ícono, alineado en dos columnas */
+.lp-pie-contacto ul { display: grid; gap: 12px; }
+.lp-pie-contacto li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+.lp-pie-contacto li a { display: flex; align-items: flex-start; gap: 10px; text-decoration: none; }
+.lp-pie-ico {
+  flex: none; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; margin-top: 1px; border-radius: 6px;
+  background: rgba(255,255,255,.16); color: #fff;
+}
+.lp-pie-ico .mui-ico { width: 12px; height: 12px; }
+.lp-pie-ico-txt { font: 700 12px/1 var(--font-marca); }
+@media (max-width: 480px) { .lp-pie-contacto li, .lp-pie-contacto li a { gap: 9px; } }
+
+/* =========================================================
+   GUARDA EN LAS TARJETAS
+   La guarda va como filete arriba de los grupos de tarjetas que
+   ordenan la información institucional («Quién hace qué» y las tres
+   de confianza). Nunca detrás del texto: es una banda de 6 px.
+   ========================================================= */
+.con-guarda { position: relative; padding-top: 22px; }
+.con-guarda::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  border-radius: 3px; background: var(--guarda) center / cover no-repeat;
+}
+@media (max-width: 640px) {
+  .con-guarda { padding-top: 18px; }
+  .con-guarda::before { height: 5px; }
+}
+
+/* =========================================================
+   BOTÓN VERDE «VOLVER ARRIBA»
+   Verde municipal, con texto blanco, para que se lea también en el
+   celular y no compita con el bordó del pie. Aparece sólo cuando la
+   persona ya bajó; no tapa nada porque flota en el margen derecho.
+   ========================================================= */
+.lp-subir {
+  position: fixed; right: 20px; bottom: 22px; z-index: 30;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  font: 700 .92rem/1 var(--font-marca); color: #fff; background: #1E7A4B;
+  box-shadow: 0 14px 30px -14px rgba(12,54,32,.75), 0 0 0 1px rgba(255,255,255,.18) inset;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease, background .18s ease;
+}
+.lp-subir.visible { opacity: 1; transform: none; pointer-events: auto; }
+.lp-subir:hover { background: #17633C; }
+.lp-subir:focus-visible { outline: 3px solid #C5D52F; outline-offset: 3px; }
+.lp-subir > span[aria-hidden] { font-size: 1.35rem; line-height: 1; }
+/* Sólo la flecha: así el sello no tapa versión, cintas ni títulos. El
+   nombre accesible lo da el aria-label del botón. */
+.lp-subir-t { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 560px) {
+  .lp-subir { right: 14px; bottom: 16px; width: 50px; height: 50px; }
+}
+:root[data-theme="dark"] .lp-subir { background: #2FA36A; color: #08251A; }
+:root[data-theme="dark"] .lp-subir:hover { background: #37B778; }
+@media (prefers-reduced-motion: reduce) { .lp-subir { transition: none; } }
+
+/* =========================================================
+   FIRMA INSTITUCIONAL DISCRETA
+   Una línea al pie de la bienvenida, los niveles y la lección. Sin
+   bordó ni guardas grandes: el logo chiquito y el nombre del
+   municipio, para que se sepa de dónde sale la app sin invadir la
+   parte educativa. En modo oscuro conserva el contraste.
+   ========================================================= */
+.firma-muni {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  flex-wrap: wrap; text-align: center;
+  margin: 26px auto 8px; padding-top: 16px; max-width: 46ch;
+  border-top: 1px solid var(--line, rgba(0,0,0,.10));
+  font-size: .8rem; line-height: 1.35; color: var(--muted, #555);
+}
+.firma-muni img { border-radius: 5px; opacity: .9; }
+.firma-muni strong { color: inherit; font-weight: 700; }
+:root[data-theme="dark"] .firma-muni { border-top-color: rgba(255,255,255,.16); color: #C9C3D6; }
+/* En la lección va justo debajo del contenido, con menos aire */
+.stage > .firma-muni { margin-top: 20px; }
+@media (max-width: 420px) { .firma-muni { font-size: .76rem; max-width: 34ch; } }
+
+/* Pie con contacto: cuatro columnas en escritorio, como el portal
+   (municipio · la app · información · contacto). En tableta y celular
+   se apilan de a dos y después de a una. */
+@media (min-width: 900px) {
+  .landing .lp-pie .lp-pie-grid { grid-template-columns: 1.35fr .8fr .9fr 1.15fr; gap: 26px 30px; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .landing .lp-pie .lp-pie-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Modo oscuro y alto contraste del pie bordó: se mantiene el bordó
+   municipal pero más profundo, y el texto pasa a blanco puro para que
+   el contraste no baje. (La regla vieja de landing.css pintaba el pie
+   de azul oscuro en modo oscuro; esta la reemplaza.) */
+:root[data-theme="dark"] .lp-pie,
+:root[data-contrast="high"] .lp-pie {
+  background: linear-gradient(100deg, #5E1022 0%, #7A142C 55%, #8E1B36 100%);
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .lp-pie p,
+:root[data-theme="dark"] .lp-pie .lp-pie-muni,
+:root[data-theme="dark"] .lp-pie .lp-firma,
+:root[data-theme="dark"] .lp-pie li,
+:root[data-theme="dark"] .lp-pie a,
+:root[data-contrast="high"] .lp-pie p,
+:root[data-contrast="high"] .lp-pie .lp-pie-muni,
+:root[data-contrast="high"] .lp-pie .lp-firma,
+:root[data-contrast="high"] .lp-pie li,
+:root[data-contrast="high"] .lp-pie a { color: #FFFFFF; }
+:root[data-theme="dark"] .lp-pie .lp-firma,
+:root[data-contrast="high"] .lp-pie .lp-firma { border-top-color: rgba(255,255,255,.42); }
+:root[data-theme="dark"] .lp-pie-ico,
+:root[data-contrast="high"] .lp-pie-ico { background: rgba(255,255,255,.24); color: #fff; }
+:root[data-theme="dark"] .lp-pie a:focus-visible,
+:root[data-contrast="high"] .lp-pie a:focus-visible { outline: 2px solid #C5D52F; outline-offset: 2px; }
+
+/* Contacto del pie: separar visualmente los dos canales (Punto Digital y
+   Dirección de Innovación), para que no se confundan los números. */
+.lp-pie-contacto li b { font-weight: 700; }
+.lp-pie-contacto li + li { border-top: 1px solid rgba(255,255,255,.16); padding-top: 10px; }
+.lp-pie-contacto li:first-child { border-top: 0; padding-top: 0; }
+.lp-pie-fuera { display: inline-block; margin-left: 4px; font-size: .9em; opacity: .9; }
+/* El enlace a Facebook dice «(en Facebook)» para lectores de pantalla */
+.lp-solo-lector {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:root[data-theme="dark"] .lp-pie-contacto li + li,
+:root[data-contrast="high"] .lp-pie-contacto li + li { border-top-color: rgba(255,255,255,.3); }
+
+/* Contacto con cinco datos: la columna necesita más ancho y menos aire
+   entre líneas, para que el pie no quede desbalanceado. */
+@media (min-width: 900px) {
+  .landing .lp-pie .lp-pie-grid { grid-template-columns: 1.05fr .62fr .78fr 1.55fr; gap: 26px 26px; }
+}
+.lp-pie-contacto ul { gap: 9px; }
+.lp-pie-contacto li { line-height: 1.35; }
+.lp-pie-contacto li + li { padding-top: 9px; }
+.lp-pie-contacto li a { line-height: 1.35; }
+
+/* =========================================================
+   NIVELES CON EL VERDE CLARO DE LA GUARDA MUNICIPAL
+   El verde de la tira (#C5D52F) es claro: el número del nivel y el
+   ícono pasan a tinta oscura para que se lean (blanco sobre lima da
+   1,6 a 1; azul marino sobre lima, 8 a 1). Se aplica sólo a los
+   niveles cuyo color es claro: los demás siguen con texto blanco.
+   ========================================================= */
+.lvl.tinta-oscura .lvl-n { color: #1F2A0B; }
+.lvl.tinta-oscura .lvl-n svg { stroke-width: 2.6; }
+.lvl.tinta-oscura .lvl-ico { color: #1F2A0B; background: color-mix(in srgb, var(--c) 34%, #fff); }
+.lvl-head.tinta-oscura .lvl-ico.big { color: #1F2A0B; background: color-mix(in srgb, var(--c) 34%, #fff); }
+/* En alto contraste el texto vuelve a negro puro sobre blanco. */
+:root[data-contrast="high"] .lvl.tinta-oscura .lvl-n,
+:root[data-contrast="high"] .lvl-head.tinta-oscura .lvl-ico.big { color: #000; }
+
+/* =========================================================
+   SOLAPA «75 VIDEOS» Y BOTÓN «VOLVER ARRIBA» EN VERDE CLARO
+   Se pasa al verde de la guarda municipal (#C5D52F). Como el fondo
+   ahora es claro, el texto va en azul marino (8 a 1) y no en blanco.
+   ========================================================= */
+.landing .lp-phones .lp-flota {
+  background: #F7F9E1; color: #26320A;
+  box-shadow: 0 18px 40px -24px rgba(52,64,14,.55), 0 0 0 1px #DDE79A;
+}
+.landing .lp-phones .lp-flota-ico { background: #C5D52F; color: #1F2A0B; }
+.landing .lp-phones .lp-flota b { color: #1F2A0B; }
+.landing .lp-phones .lp-flota small { color: #4A5526; }
+/* La estrella de la solapa, con el borde un poco más marcado para que se
+   lea como ícono y no como mancha. */
+.landing .lp-phones .lp-flota-ico svg { stroke-width: 2.2; }
+
+:root[data-theme="dark"] .landing .lp-phones .lp-flota { background: #2A331A; color: #EAF2C4; box-shadow: 0 18px 40px -22px rgba(0,0,0,.8), 0 0 0 1px #4A5A22; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota b { color: #F2F7D5; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota-ico { background: #C5D52F; color: #1F2A0B; }
+:root[data-theme="dark"] .landing .lp-phones .lp-flota small { color: #C3D08F; }
+
+.lp-subir { background: #C5D52F; color: #1F2A0B; box-shadow: 0 14px 30px -14px rgba(52,64,14,.6), 0 0 0 1px rgba(31,42,11,.25) inset; }
+.lp-subir:hover { background: #D3E04A; }
+.lp-subir:focus-visible { outline: 3px solid #2D2A63; outline-offset: 3px; }
+:root[data-theme="dark"] .lp-subir { background: #C5D52F; color: #1F2A0B; }
+:root[data-theme="dark"] .lp-subir:hover { background: #D9E75A; }
+:root[data-contrast="high"] .lp-subir { background: #FFFFFF; color: #000; border: 2px solid #000; }
+
+/* =========================================================
+   EL SELLO DE SUBIR NO TAPA NADA
+   El botón flota abajo a la derecha. En los anchos donde el borde
+   del contenido pasa por debajo, se le reserva al contenido el
+   ancho del botón más aire: así el sello queda siempre en el
+   margen y no se monta sobre tarjetas, títulos ni la versión.
+   Arriba de 1256 px el contenido ya termina antes del botón, así
+   que no se toca nada (la portada conserva sus medidas exactas).
+   ========================================================= */
+@media (max-width: 1255px) {
+  .landing .lp-wrap { padding-right: calc(22px + 84px); }
+  /* La barra de arriba no lleva la reserva: ahí el botón flotante no llega. */
+  .landing .lp-header .lp-wrap { padding-right: 22px; }
+}
+@media (max-width: 560px) {
+  .landing .lp-wrap { padding-right: calc(16px + 62px); }
+  .landing .lp-header .lp-wrap { padding-right: 16px; }
+  /* La barra entra completa: marca, logo municipal y «Entrar», sin pisarse. */
+  .landing .lp-marca { gap: 8px; }
+  .landing .lp-marca b { font-size: .93rem; }
+  .landing .lp-marca small { display: none; }
+  .landing .lp-header .muni-logo { height: 20px; max-height: 22px; }
+  .landing .lp-btn-mini { padding: 9px 14px; font-size: .86rem; }
+}
+/* Pantallas muy angostas (320 px): la barra entra igual, sin desbordar. */
+@media (max-width: 380px) {
+  .landing .lp-header .lp-wrap { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .landing .lp-marca { gap: 6px; }
+  .landing .lp-marca img { width: 24px; }
+  .landing .lp-marca b { font-size: .84rem; }
+  .landing .lp-header .muni-logo { height: 17px; max-height: 18px; }
+  .landing .lp-btn-mini { padding: 8px 11px; font-size: .8rem; }
+}
+/* Ninguna pieza de la barra se encoge hasta montarse sobre la otra. */
+.landing .lp-marca { flex: 0 0 auto; min-width: 0; }
+.landing .lp-marca span { min-width: 0; }
+.landing .lp-marca b { white-space: nowrap; }
+.landing .lp-header .muni-logo { flex: 0 0 auto; }
+.landing .lp-header .lp-btn-mini { flex: 0 0 auto; }

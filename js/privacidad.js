@@ -10,8 +10,8 @@ window.App = window.App || {};
   var CONTACTO = "direccion.innovacionssjujuy@gmail.com";
 
   App.PRIVACIDAD = {
-    version: "2.1",
-    fecha: "7 de noviembre de 2026",
+    version: "2.2",
+    fecha: "29 de octubre de 2026",
     contacto: CONTACTO,
     responsable: "Dirección de Innovación de la Municipalidad de San Salvador de Jujuy · Punto Digital Jorge Cafrune",
     secciones: [
@@ -28,7 +28,9 @@ window.App = window.App || {};
           + "Cada persona usa la app con un perfil que queda en el dispositivo y, si quiere, le pone un PIN local.",
           "<strong>No hay servidores nuestros que guardan datos de las personas.</strong> La app funciona sola en el dispositivo.",
           "<strong>No hay analíticas, ni cookies de seguimiento, ni publicidad, ni código de terceros que mida el uso.</strong>",
-          "<strong>La cámara nunca graba.</strong> Las imágenes se analizan en el dispositivo, en el momento, y se descartan.",
+          "<strong>La cámara de práctica nunca graba.</strong> Las imágenes se analizan en el dispositivo, en el momento, y se descartan. "
+          + "La única excepción es el <strong>Modo referente</strong>: ahí una persona sorda con la clave puede grabar un video a propósito, "
+          + "se avisa antes y el archivo queda sólo en ese equipo.",
           "<strong>El PIN del perfil no sale del equipo.</strong> Se guarda como un resumen que no se puede leer y no se puede recuperar.",
           "<strong>El progreso queda en tu dispositivo.</strong> Vos decidís si lo respaldás o lo borrás."
         ]
