@@ -14,7 +14,7 @@ window.App = window.App || {};
   App.VERSION = "1.6.3";
 
   function defaultSettings() {
-    return { sound: true, vibration: true, theme: "auto", fs: "100", contrast: "normal", motion: "auto",
+    return { sound: true, vibration: true, theme: "light", fs: "100", contrast: "normal", motion: "auto",
              vision: "estandar", mirrorVideos: false, videoSpeed: 1, camera: true, zoomCam: 0.5 };
   }
   /* Perfiles visuales pensados para distintas discapacidades.
@@ -192,8 +192,8 @@ window.App = window.App || {};
   App.firmaMuni = function (conLogo) {
     return '<div class="firma-muni" role="contentinfo">' +
       (conLogo ? '<img src="img/muni/icono-muni.png" alt="" width="22" height="22" aria-hidden="true">' : '') +
-      '<span>Un proyecto de la <strong>Dirección de Innovación</strong> · ' +
-      'Municipalidad de San Salvador de Jujuy</span></div>';
+      '<span>Un proyecto de la <strong>Dirección de Innovación</strong>' +
+      '<span class="firma-corte">' + ' · Municipalidad de San Salvador de Jujuy</span></span></div>';
   };
 
   /* ---------- Avatares (se desbloquean con estrellas) ---------- */
@@ -295,11 +295,12 @@ window.App = window.App || {};
   App.applySettings = function () {
     var st = S.settings, r = document.documentElement;
     var vision = App.VISIONES.some(function (v) { return v.id === st.vision; }) ? st.vision : "estandar";
-    // Cada perfil visual implica tema y contraste; el perfil "auto" ya no existe:
-    // se conserva el modo del sistema solo si la persona eligió "estandar" y el sistema está en oscuro.
-    var sigueSistema = st.theme === "auto" && (vision === "estandar" || vision === "contraste");
-    var prefiereOscuro = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-    var dark = vision === "oscuro" || (sigueSistema && prefiereOscuro);
+    // El oscuro es una opción de accesibilidad que se elige en Ajustes → Perfil visual,
+    // nunca una imposición del teléfono. Muchos celulares vienen de fábrica en oscuro y
+    // así la presentación se veía azul marino, distinta de la PC y del sitio municipal:
+    // la app y la presentación abren siempre con el diseño claro e institucional.
+    // (Si alguien ya tenía guardado el tema «auto», su equipo no cambia nada por eso.)
+    var dark = vision === "oscuro";
     var alto = vision === "contraste" || st.contrast === "high";
     r.dataset.theme = dark ? "dark" : "light";
     r.dataset.contrast = alto ? "high" : "normal";

@@ -344,8 +344,7 @@ window.App = window.App || {};
         '<img src="img/muni/logo-muni.png" alt="Municipalidad de San Salvador de Jujuy">' +
         '<p><strong>Dirección de Innovación</strong> · Punto Digital Jorge Cafrune<br/>' +
         'Av. Snopek esquina Pampa Blanca · B° Alto Comedero<br/>' +
-        '<a href="tel:+5493883112736">Innovación: 388 311 2736</a> · ' +
-        '<a href="tel:+543884438007">Punto Digital: 388 443 8007</a><br/>' +
+        '<a href="tel:+5493883112736">Dirección de Innovación: 388 311 2736</a><br/>' +
         '<a href="https://www.facebook.com/PDJorgeCafrune" target="_blank" rel="noopener">Punto Digital Jorge Cafrune en Facebook</a><br/>' +
         'Municipalidad de San Salvador de Jujuy · Provincia de Jujuy, Argentina<br/>' +
         '<span class="muni-sello">Identidad institucional · Manual 2026 v1.2</span></p>' +
@@ -367,7 +366,7 @@ window.App = window.App || {};
       '<p class="small muted" style="margin:0">Responsable: ' + P.responsable + '</p></div>';
 
     P.secciones.forEach(function (sec, i) {
-      html += '<div class="card"><h3>' + (i + 1) + '. ' + sec.t + '</h3>';
+      html += '<div class="card"><h2 class="h-like">' + (i + 1) + '. ' + sec.t + '</h2>';
       if (sec.p) sec.p.forEach(function (t) { html += '<p>' + t + '</p>'; });
       if (sec.l) html += '<ul>' + sec.l.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>';
       if (sec.lista2) html += '<ul>' + sec.lista2.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul>';

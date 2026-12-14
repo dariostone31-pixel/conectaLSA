@@ -640,3 +640,187 @@ h1, h2, .section-title h2 { font-weight: 800; letter-spacing: -.018em; }
 .landing .lp-marca b { white-space: nowrap; }
 .landing .lp-header .muni-logo { flex: 0 0 auto; }
 .landing .lp-header .lp-btn-mini { flex: 0 0 auto; }
+
+/* =========================================================
+   EL BOTÓN «ENTRAR» DE LA BARRA
+   En el celular se veía como un cartel blanco suelto, más alto que el
+   resto de la barra. Se ajusta al alto de la barra, con la misma
+   tipografía de marca y el bordó municipal: se lee como parte del
+   encabezado y no como un aviso pegado encima.
+   ========================================================= */
+.lp-header .lp-btn-mini {
+  min-height: 38px; padding: 0 20px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #FFFFFF; color: #8A0D2E; border: 2px solid rgba(255,255,255,.55);
+  font: 700 .92rem/1 var(--font-marca); letter-spacing: .01em;
+  box-shadow: 0 10px 22px -14px rgba(0,0,0,.7);
+  transition: background .16s ease, color .16s ease, border-color .16s ease, transform .12s ease;
+}
+.lp-header .lp-btn-mini:hover { background: #FFE3E8; color: #6E1022; border-color: #fff; }
+.lp-header .lp-btn-mini:focus-visible { outline: 3px solid #C5D52F; outline-offset: 3px; }
+/* La barra respira igual arriba y abajo: el botón no la estira. */
+.lp-header .lp-wrap { align-items: center; }
+@media (max-width: 560px) { .lp-header .lp-btn-mini { min-height: 34px; padding: 0 15px; font-size: .86rem; border-width: 1.5px; } }
+@media (max-width: 380px) { .lp-header .lp-btn-mini { min-height: 32px; padding: 0 12px; font-size: .8rem; } }
+
+/* Alto contraste: el botón queda negro sobre blanco, como el resto. */
+:root[data-contrast="high"] .lp-header .lp-btn-mini { background: #FFFFFF; color: #000; border: 2px solid #000; }
+
+/* =========================================================
+   AJUSTES DE OFICIO (detector «impeccable»)
+   La web se veía armada a plantilla: rótulo chiquito arriba de cada
+   título, cuadradito de ícono encima de cada tarjeta, texto con
+   degradado y una barra de color al costado de las tarjetas. Acá se
+   saca todo eso y queda el contenido con su jerarquía propia.
+   ========================================================= */
+
+/* 1) El titular, en color pleno: nada de degradado dentro del texto. */
+.lp-hero h1 .lp-mark { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; }
+
+/* 2) La píldora de la portada no es un rótulo chiquito: es una línea de
+      contexto, legible, con el punto institucional. */
+.landing .lp-hero .lp-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 4px; padding: 0; border: 0; background: none; border-radius: 0;
+  font-family: var(--font-marca); font-size: .95rem; font-weight: 600;
+  letter-spacing: .01em; text-transform: none; color: #FFE6EC;
+}
+.landing .lp-hero .lp-kicker .dot {
+  width: 9px; height: 9px; box-shadow: none; flex: 0 0 auto;
+  background: #C5D52F; border-radius: 50%;
+}
+
+/* 3) «Quién hace qué»: el ícono va al lado del título, sin cuadrado. */
+.lp-rol h3 { display: flex; align-items: center; gap: 9px; }
+.lp-rol-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; padding: 0; margin: 0; border-radius: 0;
+  background: none; box-shadow: none; color: #A8123A; font-size: 1.02rem;
+}
+:root[data-theme="dark"] .lp-rol-ico { color: #FF8A9B; background: none; }
+/* Y la tarjeta pierde la barra al costado: queda el filete entero de la
+   guarda municipal arriba, que es la marca de la casa. */
+.lp-rol article { border-left: 0; border-top: 5px solid #A8123A; padding-top: 16px; }
+
+/* 4) «Cómo funciona»: el paso lleva el número y el ícono en el encabezado. */
+.landing .lp-paso h3 { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.lp-paso-num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: #A8123A; color: #fff; font: 800 .82rem/1 var(--font-marca);
+}
+.lp-paso-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; padding: 0; margin: 0; border-radius: 0;
+  background: none; color: #A8123A;
+}
+:root[data-theme="dark"] .lp-paso-ico { color: #FF8A9B; background: none; }
+:root[data-theme="dark"] .lp-paso-num { background: #C22F4B; color: #fff; }
+
+/* El número ya no flota sobre la tarjeta: va en el encabezado del paso. */
+.lp-paso::before { content: none; display: none; }
+.landing .lp-paso { padding: 22px 24px 24px; }
+.landing .lp-paso h3 { margin: 0 0 8px; }
+/* La corrección del detector manda sobre la versión anterior del ícono. */
+.landing .lp-paso-ico { width: auto; height: auto; }
+.landing .lp-paso-ico svg { width: 22px; height: 22px; }
+
+/* 5) El filete de la guarda va entero, no engrosado arriba: así la tarjeta
+      redondeada no pelea con el borde. */
+/* Sin barra de color ni filete grueso en una tarjeta redondeada: la marca
+   de la casa ya la da la cinta municipal que va arriba de las tres
+   (.con-guarda), entera y en su sitio. */
+.lp-rol article { border: 1px solid #E7DDE0; padding-top: 18px; }
+/* 6) El subtítulo de la marca en la barra, a 11 px como mínimo. */
+.lp-marca small { font-size: .7rem; letter-spacing: .13em; }
+/* 7) La bajada de la portada, en una medida que se lee cómoda. */
+.landing .lp-hero .lp-bajada { max-width: 52ch; }
+/* 8) Las bajadas de sección, en una medida cómoda de leer (65–75 letras). */
+.landing .lp-sec > .lp-wrap > .lp-lead { max-width: 68ch; }
+/* 9) Los textos cortos no dejan una palabra sola en la última línea. */
+.landing .lp-sec p, .landing .lp-paso p, .landing .lp-funcion p,
+.landing .lp-rol p, .landing .lp-tarjeta p { text-wrap: pretty; }
+.landing h2, .landing h3 { text-wrap: balance; }
+/* La letra de lectura de la app es ancha: para 80 letras por línea la
+   medida tiene que ser más corta que 68ch. */
+.landing .lp-sec > .lp-wrap > .lp-lead { max-width: 58ch; }
+
+/* =========================================================
+   OFICIO EN LA APP (detector «impeccable»)
+   Tres cosas que se veían de plantilla:
+   1) el aviso «Contenido en revisión» con una barra de color al costado
+      de una caja redondeada;
+   2) controles segmentados dibujados como tarjetas dentro de tarjetas;
+   3) la escala de títulos de la app, demasiado pareja.
+   ========================================================= */
+
+/* 1) El aviso se marca con una franja de la guarda arriba y el fondo de
+      tinte: mismo peso, sin barra lateral. */
+/* Sólo tinte y borde completo: ni barra lateral ni filete engrosado, que
+   pelean con la esquina redondeada. El peso lo da el fondo. */
+.beta-note {
+  border: 2px solid #E7C9D1; border-radius: 14px; background: #FDF2F5;
+}
+.beta-note .ico { color: #A8123A; }
+[data-theme="dark"] .beta-note { border: 2px solid #5A2733; background: #2A1820; }
+[data-theme="dark"] .beta-note .ico { color: #FF8A9B; }
+:root[data-contrast="high"] .beta-note { border: 3px solid #000; background: #fff; color: #000; }
+:root[data-theme="dark"][data-contrast="high"] .beta-note { border-color: #fff; background: #000; color: #fff; }
+
+/* 2) Los controles segmentados son un control, no una tarjeta: fondo
+      tenue, borde de 1 px y sin sombra. */
+.seg { background: #F2F0F1; border: 1px solid #E1DDE0; box-shadow: none; }
+.seg button { color: #4A4A4A; }
+.seg button[aria-pressed="true"] { background: #A8123A; color: #fff; }
+[data-theme="dark"] .seg { background: #241F2A; border-color: #3A3340; }
+[data-theme="dark"] .seg button { color: #E7E1EA; }
+[data-theme="dark"] .seg button[aria-pressed="true"] { background: #C22F4B; color: #fff; }
+
+/* 3) El formulario de bienvenida no es una tarjeta más: es la página.
+      Se va el borde y la sombra, y los campos se separan con aire. */
+.welcome form.card {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+}
+.welcome .field { margin-bottom: 20px; }
+.welcome .seg { width: auto; }
+
+/* Los apartados numerados de «Privacidad» son h2 por jerarquía, pero se
+   leen al tamaño de subtítulo para no competir con el título de la página. */
+.card > h2.h-like { font-size: 1.1em; margin: 0 0 .55em; color: #2D2A63; }
+:root[data-theme="dark"] .card > h2.h-like { color: #D9D3E4; }
+
+/* Los textos de la app no dejan una palabra sola en la última línea. */
+.card p, .card li, main > .card p { text-wrap: pretty; }
+/* Y se leen en una medida cómoda: 80 letras por línea como máximo. */
+.card p, .card li { max-width: 66ch; }
+
+/* La ficha institucional del pie de «Acerca de»: tinte y borde completo,
+   sin barra lateral en una caja redondeada. */
+.muni-ficha { border: 1px solid #E7DDE0; background: #FAF8F9; }
+:root[data-theme="dark"] .muni-ficha { border-color: #3A3340; background: #1C1820; }
+:root[data-theme="dark"] .muni-ficha p { color: #CFC7D2; }
+:root[data-contrast="high"] .muni-ficha { border: 3px solid #000; background: #fff; }
+/* Atkinson Hyperlegible es ancha a propósito: para 80 letras por línea la
+   medida justa es más corta que 66ch. */
+.card p, .card li { max-width: 54ch; }
+/* La firma institucional no deja una palabra sola en la última línea:
+   el nombre de la Municipalidad viaja junto. */
+/* El tramo final («· Municipalidad de San Salvador de Jujuy») no se parte:
+   así nunca queda una palabra sola en la última línea. */
+.firma-muni > span { text-wrap: pretty; }
+.firma-muni > span > strong { white-space: nowrap; }
+/* Mejor todavía: después del nombre de la Dirección hay un corte de línea
+   fijo, y las dos partes de la firma quedan siempre parejas. */
+.firma-muni > span { display: block; }
+.firma-muni .firma-corte { display: block; }
+@media (max-width: 420px) {
+  .firma-muni { max-width: 40ch; }
+  .firma-muni > span > strong { white-space: normal; }
+}
+/* La firma se compone como un bloque de texto, no como una fila flexible:
+   así sus dos líneas se reparten parejas y no queda una palabra colgando. */
+.firma-muni { display: block; max-width: 46ch; }
+.firma-muni img { display: inline-block; vertical-align: -5px; margin-right: 7px; }
+.firma-muni > span { display: block; }
+/* El aviso de revisión no deja la última palabra sola: el enlace final
+   («Acerca de») viaja con la frase. */
+.beta-note p { text-wrap: pretty; max-width: 62ch; }

@@ -83,7 +83,6 @@ window.App = window.App || {};
        para que ninguna tarjeta tarde en entrar. */
     var PLAN = [
       [".lp-cinta .lp-dato", 60],
-      [".lp-sec > .lp-wrap > .lp-eyebrow", 70],
       [".lp-sec > .lp-wrap > h2", 70],
       [".lp-sec > .lp-wrap > .lp-lead", 70],
       [".lp-pasos > .lp-paso", 110],
@@ -182,7 +181,7 @@ window.App = window.App || {};
       '<section class="lp-hero">' +
         '<div class="lp-wrap">' +
           '<div>' +
-            '<span class="lp-kicker"><span class="dot"></span> Lengua de Señas Argentina · Jujuy</span>' +
+            '<p class="lp-kicker"><span class="dot" aria-hidden="true"></span> Lengua de Señas Argentina · Jujuy</p>' +
             '<h1>Aprender <span class="lp-mark">lengua de señas</span>, con las manos de verdad.</h1>' +
             '<p class="lp-bajada">ConectaLSA es una app gratuita para que chicos y adolescentes aprendan LSA con ' +
               '<b>' + n.videos + ' videos de personas sordas</b>, práctica con la cámara y juegos. Sin cuentas, sin publicidad y sin recolección de datos.</p>' +
@@ -219,16 +218,15 @@ window.App = window.App || {};
 
       /* ---------------- ROL INSTITUCIONAL ---------------- */
       '<section class="lp-sec tight"><div class="lp-wrap">' +
-        '<span class="lp-eyebrow">Quién hace qué</span>' +
         '<h2>Una herramienta del Punto Digital, sostenida por la Municipalidad</h2>' +
         '<div class="lp-rol con-guarda">' +
-          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("home") + '</span><h3>El Punto Digital Jorge Cafrune</h3>' +
+          '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("home") + '</span>El Punto Digital Jorge Cafrune</h3>' +
             '<p>Es el espacio de inclusión digital de la Dirección de Innovación donde nació el proyecto: allí se grabaron ' +
             'las señas con personas de la comunidad sorda y se prueba la app con chicos y docentes.</p></article>' +
-          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("users") + '</span><h3>La Municipalidad de San Salvador de Jujuy</h3>' +
+          '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("users") + '</span>La Municipalidad de San Salvador de Jujuy</h3>' +
             '<p>Sostiene el espacio, el equipamiento y la articulación con escuelas. La app es gratuita, no tiene publicidad ' +
             'y no pide datos personales: funciona en el celular de la familia, en la escuela y en el barrio.</p></article>' +
-          '<article><span class="lp-rol-ico" aria-hidden="true">' + fa("escudo") + '</span><h3>La comunidad sorda</h3>' +
+          '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("escudo") + '</span>La comunidad sorda</h3>' +
             '<p>Las 75 señas las enseñan personas sordas y las valida un segundo referente sordo. La app es una herramienta ' +
             'de práctica: no reemplaza a un intérprete ni a un docente sordo.</p></article>' +
         '</div>' +
@@ -236,20 +234,19 @@ window.App = window.App || {};
 
       /* ---------------- CÓMO FUNCIONA ---------------- */
       '<section class="lp-sec" id="lp-como"><div class="lp-wrap">' +
-        '<span class="lp-eyebrow">Cómo funciona</span>' +
         '<h2>Tres pasos y ya estás señalando</h2>' +
         '<p class="lp-lead">No hay que crear una cuenta ni poner el correo. Se elige un nombre, un dibujito y listo: ' +
           'el progreso queda guardado en ese dispositivo.</p>' +
         '<div class="lp-pasos">' +
-          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("libro") + '</span><h3>Mirá el video</h3>' +
+          '<article class="lp-paso"><h3><span class="lp-paso-num" aria-hidden="true">1</span><span class="lp-paso-ico" aria-hidden="true">' + App.ico("libro") + '</span>Mirá el video</h3>' +
             '<p>Una persona sorda muestra la seña, de la cabeza a la cintura. Podés verla <b>lenta</b>, <b>repetirla</b> o ponerla <b>en espejo</b>.</p>' +
             '<div class="lp-paso-foto"><img src="img/landing-app-leccion.jpg" alt="Video de la seña con los controles Lento, Repetir y Espejo" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
-          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("camara") + '</span><h3>Practicá con la cámara</h3>' +
+          '<article class="lp-paso"><h3><span class="lp-paso-num" aria-hidden="true">2</span><span class="lp-paso-ico" aria-hidden="true">' + App.ico("camara") + '</span>Practicá con la cámara</h3>' +
             '<p>La cámara te muestra como en un espejo y sigue tu mano. <b>No graba y no manda nada</b>: la imagen se procesa en el mismo dispositivo.</p>' +
             '<div class="lp-paso-foto"><img src="img/landing-app-camara.jpg" alt="Pantalla de prueba de cámara con el botón Activar cámara y el estado de la mano" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
-          '<article class="lp-paso"><span class="lp-paso-ico" aria-hidden="true">' + App.ico("estrella-llena") + '</span><h3>Ganá estrellas</h3>' +
+          '<article class="lp-paso"><h3><span class="lp-paso-num" aria-hidden="true">3</span><span class="lp-paso-ico" aria-hidden="true">' + App.ico("estrella-llena") + '</span>Ganá estrellas</h3>' +
             '<p>Cada lección suma estrellas, racha de días y desafíos. Cuando terminás un nivel, desbloqueás dibujitos nuevos.</p>' +
             '<div class="lp-paso-foto"><img src="img/paso-estrellas.jpg" alt="Tarjeta de nivel con las estrellas ganadas y el progreso" width="352" height="632" loading="lazy" decoding="async"></div>' +
           '</article>' +
@@ -258,7 +255,6 @@ window.App = window.App || {};
 
       /* ---------------- FUNCIONES ---------------- */
       '<section class="lp-sec tight" style="background:var(--surface-2)"><div class="lp-wrap">' +
-        '<span class="lp-eyebrow">Qué tiene adentro</span>' +
         '<h2>Pensada para el aula y para el recreo</h2>' +
         '<div class="lp-funciones">' +
           '<div class="lp-funcion"><span class="lp-fi">' + App.ico("libro") + '</span><div><h3>Diccionario de ' + n.total + ' señas</h3>' +
@@ -278,7 +274,6 @@ window.App = window.App || {};
 
       /* ---------------- CONFIANZA ---------------- */
       '<section class="lp-sec lp-confianza"><div class="lp-wrap">' +
-        '<span class="lp-eyebrow">Por qué es confiable</span>' +
         '<h2>Las señas las enseñan personas sordas</h2>' +
         '<p class="lp-lead">La Ley 27.710 reconoce a la Lengua de Señas Argentina como una lengua natural y originaria. ' +
           'Por eso acá nada se inventa: las señas las graban personas sordas y las revisa un segundo referente sordo. ' +
@@ -308,7 +303,6 @@ window.App = window.App || {};
 
       /* ---------------- PREGUNTAS ---------------- */
       '<section class="lp-sec"><div class="lp-wrap">' +
-        '<span class="lp-eyebrow">Preguntas frecuentes</span>' +
         '<h2>Lo que suelen preguntar</h2>' +
         '<div class="lp-faq">' +
           '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("paleta") + '</span><span class="lp-faq-t">¿Cuánto cuesta?</span></summary><p>Nada. Es gratuita y no tiene publicidad ni compras adentro. La impulsa el Punto Digital Jorge Cafrune de la Municipalidad de San Salvador de Jujuy.</p></details>' +
@@ -348,12 +342,12 @@ window.App = window.App || {};
             '<li><a href="#/cara">La cara también habla</a></li>' +
             '<li><a href="#/camara">¿Cómo te ve la cámara?</a></li></ul></div>' +
           '<div class="lp-pie-contacto"><h4>Contacto</h4><ul>' +
-            /* El Punto Digital es donde se produce la app: primero su dirección y su teléfono.
-               La Dirección de Innovación va aparte, con su propio número. */
+            /* La dirección es la del Punto Digital, donde se produce la app; el
+               teléfono es el de la Dirección de Innovación. */
             '<li><span class="lp-pie-ico" aria-hidden="true">' + MUI.ubicacion + '</span>' +
               '<span><b>Punto Digital Jorge Cafrune</b><br>Av. Snopek esquina Pampa Blanca<br>B° Alto Comedero, San Salvador de Jujuy</span></li>' +
-            '<li><a href="tel:+543884438007"><span class="lp-pie-ico" aria-hidden="true">' + MUI.telefono + '</span>' +
-              '<span>Punto Digital: 388 443 8007</span></a></li>' +
+            /* Un solo teléfono: el de la Dirección de Innovación. El del Punto
+               Digital se retiró por pedido del área. */
             '<li><a href="tel:+5493883112736"><span class="lp-pie-ico" aria-hidden="true">' + MUI.telefono + '</span>' +
               '<span>Dirección de Innovación: 388 311 2736</span></a></li>' +
             '<li><a href="https://www.facebook.com/PDJorgeCafrune" target="_blank" rel="noopener">' +
