@@ -322,7 +322,7 @@ window.App = window.App || {};
     var n = App.Media.count(), nv = App.Media.validatedCount(), labels = App.Vision.Model.labels(), ai = Object.keys(labels).filter(function (k) { return labels[k] >= 5; }).length;
     root.innerHTML = '<a class="link" href="#/perfil">← Perfil</a><h1 style="margin-top:10px">Acerca de ConectaLSA</h1>' +
       '<div class="card"><p><strong>ConectaLSA</strong> es una app para aprender Lengua de Señas Argentina (LSA) con lecciones cortas, práctica con la cámara y repaso inteligente.</p>' +
-      '<p>Desarrollada por la Dirección de Innovación de la Municipalidad de San Salvador de Jujuy (Punto Digital Jorge Cafrune). Código y contenidos propios.</p></div>' +
+      '<p>Desarrollada por la Dirección de Innovación de la Municipalidad de San Salvador de Jujuy. Código y contenidos propios.</p></div>' +
       '<div class="card"><span class="eyebrow">Estado del contenido en este equipo</span><ul>' +
         '<li>' + App.allItems().length + ' señas en ' + C.LEVELS.length + ' niveles</li>' +
         '<li><span class="ico">' + App.ico("camara") + '</span> ' + n + ' videos cargados · ' + nv + ' validados por un segundo referente</li>' +
@@ -342,7 +342,7 @@ window.App = window.App || {};
       '<p style="margin:0"><a class="btn alt" href="#/presentacion"><span class="ico">' + App.ico("libro") + '</span> Ver la presentación</a></p></div>' +
       '<div class="muni-ficha">' +
         '<img src="img/muni/logo-muni.png" alt="Municipalidad de San Salvador de Jujuy">' +
-        '<p><strong>Dirección de Innovación</strong> · Punto Digital Jorge Cafrune<br/>' +
+        '<p><strong>Dirección de Innovación</strong><br/>' +
         'Av. Snopek esquina Pampa Blanca · B° Alto Comedero<br/>' +
         '<a href="tel:+5493883112736">Dirección de Innovación: 388 311 2736</a><br/>' +
         '<a href="https://www.facebook.com/PDJorgeCafrune" target="_blank" rel="noopener">Punto Digital Jorge Cafrune en Facebook</a><br/>' +

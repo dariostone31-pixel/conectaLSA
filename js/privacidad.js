@@ -13,12 +13,12 @@ window.App = window.App || {};
     version: "2.2",
     fecha: "29 de octubre de 2026",
     contacto: CONTACTO,
-    responsable: "Dirección de Innovación de la Municipalidad de San Salvador de Jujuy · Punto Digital Jorge Cafrune",
+    responsable: "Dirección de Innovación de la Municipalidad de San Salvador de Jujuy",
     secciones: [
       {
         t: "Quién es el responsable",
-        p: ["Esta app la desarrolla y la publica la <strong>Dirección de Innovación de la Municipalidad de San Salvador de Jujuy</strong>, "
-          + "en el marco del Punto Digital Jorge Cafrune. No hay ninguna empresa detrás que reciba datos: el proyecto no se vende, "
+        p: ["Esta app la desarrolla y la publica la <strong>Dirección de Innovación de la Municipalidad de San Salvador de Jujuy</strong>. "
+          + "No hay ninguna empresa detrás que reciba datos: el proyecto no se vende, "
           + "no tiene publicidad y no cobra suscripciones."]
       },
       {

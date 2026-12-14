@@ -218,11 +218,12 @@ window.App = window.App || {};
 
       /* ---------------- ROL INSTITUCIONAL ---------------- */
       '<section class="lp-sec tight"><div class="lp-wrap">' +
-        '<h2>Una herramienta del Punto Digital, sostenida por la Municipalidad</h2>' +
+        '<h2>Una herramienta de la Dirección de Innovación, sostenida por la Municipalidad</h2>' +
         '<div class="lp-rol con-guarda">' +
-          '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("home") + '</span>El Punto Digital Jorge Cafrune</h3>' +
-            '<p>Es el espacio de inclusión digital de la Dirección de Innovación donde nació el proyecto: allí se grabaron ' +
-            'las señas con personas de la comunidad sorda y se prueba la app con chicos y docentes.</p></article>' +
+          '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("home") + '</span>La Dirección de Innovación</h3>' +
+            '<p>Es el área de la Municipalidad que desarrolla y mantiene ConectaLSA. Las señas se grabaron con personas ' +
+            'de la comunidad sorda y la app se prueba con chicos y docentes en el Punto Digital Jorge Cafrune, el espacio ' +
+            'de inclusión digital que depende de la Dirección.</p></article>' +
           '<article><h3><span class="lp-rol-ico" aria-hidden="true">' + fa("users") + '</span>La Municipalidad de San Salvador de Jujuy</h3>' +
             '<p>Sostiene el espacio, el equipamiento y la articulación con escuelas. La app es gratuita, no tiene publicidad ' +
             'y no pide datos personales: funciona en el celular de la familia, en la escuela y en el barrio.</p></article>' +
@@ -298,14 +299,14 @@ window.App = window.App || {};
       /* ---------------- CITA ---------------- */
       '<section class="lp-cita"><div class="lp-wrap">' +
         '<blockquote>Aprender una lengua no es memorizar palabras: es poder <b>hablar con alguien</b>.</blockquote>' +
-        '<cite>ConectaLSA · Punto Digital Jorge Cafrune · Municipalidad de San Salvador de Jujuy</cite>' +
+        '<cite>ConectaLSA · Dirección de Innovación · Municipalidad de San Salvador de Jujuy</cite>' +
       '</div></section>' +
 
       /* ---------------- PREGUNTAS ---------------- */
       '<section class="lp-sec"><div class="lp-wrap">' +
         '<h2>Lo que suelen preguntar</h2>' +
         '<div class="lp-faq">' +
-          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("paleta") + '</span><span class="lp-faq-t">¿Cuánto cuesta?</span></summary><p>Nada. Es gratuita y no tiene publicidad ni compras adentro. La impulsa el Punto Digital Jorge Cafrune de la Municipalidad de San Salvador de Jujuy.</p></details>' +
+          '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("paleta") + '</span><span class="lp-faq-t">¿Cuánto cuesta?</span></summary><p>Nada. Es gratuita y no tiene publicidad ni compras adentro. La impulsa la Dirección de Innovación de la Municipalidad de San Salvador de Jujuy.</p></details>' +
           '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("calendario") + '</span><span class="lp-faq-t">¿Necesito internet?</span></summary><p>Para abrirla la primera vez, sí. Después queda guardada y funciona sin conexión, incluso en computadoras del colegio. Los videos se guardan a medida que se miran.</p></details>' +
           '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("users") + '</span><span class="lp-faq-t">¿Tengo que crear una cuenta?</span></summary><p>No. Se elige un nombre y un dibujito, y el progreso queda en ese dispositivo. No se pide correo, ni teléfono, ni la fecha de nacimiento.</p></details>' +
           '<details><summary><span class="lp-faq-ico" aria-hidden="true">' + fa("escudo") + '</span><span class="lp-faq-t">¿Es lo mismo que un traductor de señas?</span></summary><p>No. ConectaLSA enseña señas: no traduce frases ni reemplaza a un intérprete. Para comunicarse de verdad hace falta una persona.</p></details>' +
@@ -329,8 +330,7 @@ window.App = window.App || {};
         '<div class="lp-pie-grid">' +
           '<div><h4>Municipalidad de San Salvador de Jujuy</h4>' +
             '<p class="lp-pie-muni">ConectaLSA es una app de Lengua de Señas Argentina para chicos y adolescentes. ' +
-            'La desarrolla la Dirección de Innovación de la Municipalidad de San Salvador de Jujuy, con el Punto Digital ' +
-            'Jorge Cafrune como espacio donde se graban y se prueban las señas.</p></div>' +
+            'La desarrolla la Dirección de Innovación de la Municipalidad de San Salvador de Jujuy.</p></div>' +
           '<div><h4>La app</h4><ul>' +
             '<li><a href="#/niveles">Niveles</a></li>' +
             '<li><a href="#/diccionario">Diccionario</a></li>' +
@@ -342,10 +342,10 @@ window.App = window.App || {};
             '<li><a href="#/cara">La cara también habla</a></li>' +
             '<li><a href="#/camara">¿Cómo te ve la cámara?</a></li></ul></div>' +
           '<div class="lp-pie-contacto"><h4>Contacto</h4><ul>' +
-            /* La dirección es la del Punto Digital, donde se produce la app; el
-               teléfono es el de la Dirección de Innovación. */
+            /* Todo el contacto va a nombre de la Dirección de Innovación; el
+               Facebook conserva el nombre de su página, que es la real. */
             '<li><span class="lp-pie-ico" aria-hidden="true">' + MUI.ubicacion + '</span>' +
-              '<span><b>Punto Digital Jorge Cafrune</b><br>Av. Snopek esquina Pampa Blanca<br>B° Alto Comedero, San Salvador de Jujuy</span></li>' +
+              '<span><b>Dirección de Innovación</b><br>Av. Snopek esquina Pampa Blanca<br>B° Alto Comedero, San Salvador de Jujuy</span></li>' +
             /* Un solo teléfono: el de la Dirección de Innovación. El del Punto
                Digital se retiró por pedido del área. */
             '<li><a href="tel:+5493883112736"><span class="lp-pie-ico" aria-hidden="true">' + MUI.telefono + '</span>' +
@@ -360,7 +360,7 @@ window.App = window.App || {};
         '</div>' +
         '<div class="lp-muni">' +
           '<div><img src="img/muni/logo-muni-blanco.png" alt="Municipalidad de San Salvador de Jujuy" /></div>' +
-          '<p><strong>Dirección de Innovación · Punto Digital Jorge Cafrune</strong>' +
+          '<p><strong>Dirección de Innovación</strong>' +
              'Municipalidad de San Salvador de Jujuy · Provincia de Jujuy, Argentina</p>' +
         '</div>' +
         '<div class="lp-firma"><span>© ' + new Date().getFullYear() + ' Municipalidad de San Salvador de Jujuy.</span>' +
